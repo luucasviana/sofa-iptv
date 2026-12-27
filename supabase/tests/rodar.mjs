@@ -13,41 +13,6 @@ import { pgtap } from "@electric-sql/pglite-pgtap";
 const RAIZ = join(import.meta.dirname, "..");
 const ler = (...partes) => readFileSync(join(RAIZ, ...partes), "utf8");
 
-// Só o que as migrations esperam encontrar pronto num projeto do Supabase: os papéis, o
-// login e as permissões que ele dá sozinho a tudo que nasce no esquema public.
-const SUPABASE_SIMULADO = `
-  create role anon nologin noinherit;
-  create role authenticated nologin noinherit;
-  create role service_role nologin noinherit bypassrls;
-
-  create schema extensions;
-  create extension pgcrypto with schema extensions;
-  create extension pgtap with schema extensions;
-
-  create schema auth;
-  create table auth.users (id uuid primary key default gen_random_uuid(), phone text unique, email text);
-  create function auth.uid() returns uuid language sql stable as $$
-    select (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub')::uuid;
-  $$;
-
-  -- No Supabase, o usuário "postgres" não é superusuário. Este faz o papel dele.
-  create role migrador nologin bypassrls createrole;
-  grant anon, authenticated, service_role to migrador;
-  grant create on database postgres to migrador;
-  alter schema public owner to migrador;
-  grant usage on schema auth, extensions, public to migrador, anon, authenticated, service_role;
-  grant all on auth.users to migrador;
-  alter default privileges for role migrador in schema public
-    grant all on tables to anon, authenticated, service_role;
-  alter default privileges for role migrador in schema public
-    grant all on sequences to anon, authenticated, service_role;
-  alter default privileges for role migrador in schema public
-    grant all on functions to anon, authenticated, service_role;
-
-  set search_path = public, extensions;
-  set session authorization migrador;
-`;
-
 async function executar(db, nome, sql) {
   try {
     return await db.exec(sql);
@@ -91,7 +56,8 @@ async function testar(db, arquivos) {
 }
 
 const db = await PGlite.create({ extensions: { pgcrypto, pgtap } });
-await executar(db, "Supabase simulado", SUPABASE_SIMULADO);
+await db.exec("create schema extensions; create extension pgtap with schema extensions;");
+await executar(db, "simulado.sql", ler("demonstracao", "simulado.sql"));
 
 for (const arquivo of readdirSync(join(RAIZ, "migrations")).sort()) {
   await executar(db, arquivo, `begin;\n${ler("migrations", arquivo)}\ncommit;`);

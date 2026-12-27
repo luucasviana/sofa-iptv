@@ -1,19 +1,36 @@
 "use client";
 
-import { Check, Search } from "lucide-react";
+import { Check, KeyRound, Search } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { Abas, Alternador } from "@/components/ui/abas";
+import { Avatar } from "@/components/ui/avatar";
 import { Aviso } from "@/components/ui/aviso";
+import { Barra } from "@/components/ui/barra";
 import { Botao } from "@/components/ui/botao";
-import { AreaTexto, Campo, Selecao } from "@/components/ui/campo";
+import { BotaoCopiar } from "@/components/ui/botao-copiar";
+import { AreaTexto, Campo, CampoBusca, Selecao } from "@/components/ui/campo";
 import { Cartao } from "@/components/ui/cartao";
 import { Chip } from "@/components/ui/chip";
+import { Contador } from "@/components/ui/contador";
 import { Dialogo } from "@/components/ui/dialogo";
 import { Esqueleto } from "@/components/ui/esqueleto";
 import { EstadoVazio } from "@/components/ui/estado-vazio";
+import { Ficha } from "@/components/ui/ficha";
+import { Filtro } from "@/components/ui/filtro";
+import { GraficoDias } from "@/components/ui/grafico-dias";
+import { Indicador } from "@/components/ui/indicador";
+import { Interruptor } from "@/components/ui/interruptor";
 import { LinhaLista } from "@/components/ui/linha-lista";
+import { LinkParaCopiar } from "@/components/ui/link-para-copiar";
+import { LinkTexto } from "@/components/ui/link-texto";
 import { Marca } from "@/components/ui/marca";
+import { Nota } from "@/components/ui/nota";
+import { Opcao } from "@/components/ui/opcao";
+import { Paginacao } from "@/components/ui/paginacao";
+import { Andamento, Passos } from "@/components/ui/passos";
+import { QrDeMentira } from "@/components/ui/qr-de-mentira";
 import { Selo } from "@/components/ui/selo";
+import { Sinal } from "@/components/ui/sinal";
 import { Tabela } from "@/components/ui/tabela";
 
 const PLANOS = [
@@ -35,6 +52,10 @@ function Peca({ nome, children }: { nome: string; children: ReactNode }) {
 export function Mostruario() {
   const [janela, setJanela] = useState<"centro" | "lado" | null>(null);
   const [periodo, setPeriodo] = useState<"7" | "30">("30");
+  const [ligado, setLigado] = useState(true);
+  const [plano, setPlano] = useState("Anual");
+  const [filtro, setFiltro] = useState<"ativos" | "vencidos">("ativos");
+  const [pagina, setPagina] = useState(0);
 
   return (
     <div className="mt-8 gap-5 space-y-5 lg:columns-2">
@@ -49,14 +70,113 @@ export function Mostruario() {
           </Botao>
           <Botao>Agora não</Botao>
           <Botao variante="discreto">Cancelar</Botao>
+          <Botao variante="realce">Lembrar</Botao>
           <Botao disabled>Indisponível</Botao>
+          <BotaoCopiar texto="ABC123">Copiar cupom</BotaoCopiar>
         </div>
       </Peca>
       <Peca nome="Campo, seleção e texto longo">
         <Campo rotulo="Usuário" defaultValue="usuario1" ajuda="O mesmo que veio com a lista." />
         <Campo rotulo="Senha" type="password" erro="A senha não confere. Tente de novo." />
         <Selecao rotulo="Plano" opcoes={PLANOS.map((plano) => plano.nome)} />
+        <Campo rotulo="Preço" antes="R$" defaultValue="69,90" inputMode="decimal" />
+        <CampoBusca rotulo="Buscar aparelho" placeholder="Código da TV ou WhatsApp" />
         <AreaTexto rotulo="Observação" placeholder="Opcional" />
+      </Peca>
+      <Peca nome="Opção e interruptor">
+        <fieldset className="flex flex-col gap-4">
+          <legend className="sr-only">Plano de exemplo</legend>
+          {PLANOS.map(({ nome, prazo, preco }) => (
+            <Opcao
+              key={nome}
+              name="plano-exemplo"
+              titulo={nome}
+              detalhe={prazo}
+              lado={preco}
+              selo={nome === "Anual" ? "Mais vantajoso" : undefined}
+              checked={plano === nome}
+              onChange={() => setPlano(nome)}
+            />
+          ))}
+        </fieldset>
+        <Interruptor
+          rotulo="Cupom ativo"
+          detalhe="Desligue para pausar o cupom."
+          ligado={ligado}
+          aoMudar={setLigado}
+        />
+      </Peca>
+      <Peca nome="Nota">
+        <Nota icone={KeyRound}>O link de acesso funciona uma vez só.</Nota>
+        <Nota destaque>Este Pix é de mentira.</Nota>
+      </Peca>
+      <Peca nome="Ficha, avatar e contador">
+        <p className="flex items-center gap-3 font-semibold text-forte">
+          <Avatar nome="Carlos Mota" />
+          Carlos Mota <Contador valor={3} texto="pedidos para confirmar" />
+        </p>
+        <Ficha
+          dados={[
+            { rotulo: "Plano", valor: "Anual" },
+            { rotulo: "Valor pago", valor: "R$ 62,91" },
+          ]}
+        />
+      </Peca>
+      <Peca nome="Passos, andamento e sinal">
+        <Passos
+          passos={[
+            { id: "lista", titulo: "Cadastre a lista", texto: "Pelo celular." },
+            { id: "assista", titulo: "Assista", texto: "Na TV." },
+          ]}
+        />
+        <Andamento
+          etapas={[
+            { titulo: "Pix gerado", detalhe: "Pedido nº 1044", situacao: "feita" },
+            { titulo: "Confirmação", detalhe: "Conferindo o Pix", situacao: "agora" },
+            { titulo: "TV liberada", detalhe: "Falta pouco", situacao: "depois" },
+          ]}
+        />
+        <Sinal tipo="feito" />
+      </Peca>
+      <Peca nome="Gráfico de dias e barra">
+        <GraficoDias
+          dias={[2, 3, 1, 4, 2, 0, 3].map((vendas, i) => ({ dia: `2026-11-1${i}`, vendas }))}
+        />
+        <Barra porcento={65} />
+        <Indicador rotulo="Faturamento" valor="R$ 3.298,56">
+          58 pagamentos confirmados
+        </Indicador>
+      </Peca>
+      <Peca nome="Filtro e paginação">
+        <Filtro
+          rotulo="Situação de exemplo"
+          opcoes={[
+            { valor: "ativos", titulo: "Ativos", contagem: 412 },
+            { valor: "vencidos", titulo: "Vencidos", contagem: 63 },
+          ]}
+          valor={filtro}
+          aoMudar={setFiltro}
+        />
+        <Paginacao
+          pagina={pagina}
+          porPagina={10}
+          total={63}
+          texto="aparelhos"
+          aoMudar={setPagina}
+        />
+      </Peca>
+      <Peca nome="Links">
+        <LinkParaCopiar
+          rotulo="Link de divulgação"
+          escrito="sofaiptv.com.br/c/ABC123"
+          completo="https://sofaiptv.com.br/c/ABC123"
+        />
+        <LinkTexto href="/#telas">Ver as telas</LinkTexto>
+      </Peca>
+      <Peca nome="QR Code de demonstração">
+        <div className="w-40">
+          <QrDeMentira semente="mostruario" />
+        </div>
       </Peca>
       <Peca nome="Selo">
         <div className="flex flex-wrap gap-2">
@@ -107,6 +227,7 @@ export function Mostruario() {
       <Peca nome="Tabela">
         <Tabela
           legenda="Planos e preços"
+          estreita
           linhas={PLANOS}
           chave={(plano) => plano.nome}
           colunas={[

@@ -25,6 +25,15 @@ Rode os passos do CI que a mudança alcança ([ci.yml](.github/workflows/ci.yml)
 
 Filmes e séries são reais. O resto é inventado: canais, clientes, números, chaves e códigos de TV, e-mails em `example.com` e telefones com DDD 00. Dado pessoal fica fora dos arquivos, menos o titular da licença.
 
+## Demonstração
+
+- Página não conhece SQL nem PGlite: chama `src/lib/dados`, uma função por operação, com o nome da função do banco. Leitura usa `useDados`; botão que grava usa `useAcao`, que segura o clique duplo.
+- "Hoje" vem do banco (`usePainel().hoje`), nunca de `new Date()`.
+- Recusa do banco chega à página como `Recusa`, com a frase pronta. Regra nova no banco pede a frase em `src/lib/dados/recusas.ts`.
+- `/` e `/site` não podem baixar o banco, e `tests/demonstracao.spec.ts` confere. Componente deles não importa `@/lib/dados`, e link da página inicial para a demonstração leva `prefetch={false}`.
+- Mudou `supabase/`: rode `npm run banco`.
+- O Pix nunca forma um código válido, e nenhum botão abre o WhatsApp nem manda dado para fora.
+
 ## TMDB
 
 - `API_LEITURA_TMDB` é lida só por `scripts/gerar-telas.mjs`. O valor fica fora de log, de arquivo e do navegador.

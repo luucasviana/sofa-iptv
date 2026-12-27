@@ -2,7 +2,7 @@
 
 Player de IPTV para Roku, Android TV, Google TV e TV Box. A pessoa cadastra a própria lista pelo celular e assiste na TV.
 
-Este repositório tem o design completo do produto e uma vitrine para navegar por ele.
+Este repositório tem o design completo do produto, uma vitrine para navegar por ele e a parte web funcionando em modo demonstração.
 
 ![Tela de início do SofáIPTV](public/miniaturas/capa.webp)
 
@@ -12,16 +12,16 @@ Este repositório tem o design completo do produto e uma vitrine para navegar po
 | --------------------------------------------------------------------------------------- | ------------------------------ |
 | Design: 84 telas (app de TV, site, painel do dono, painel do parceiro e guia de design) | Pronto                         |
 | Vitrine das telas (este site)                                                           | Funcionando                    |
-| Parte web: site, assinatura por Pix, painel do dono e painel do parceiro                | Em construção                  |
+| Parte web: site, assinatura por Pix, painel do dono e painel do parceiro                | Funciona em demonstração       |
 | App de TV                                                                               | Só o desenho, sem código ainda |
 
-As telas da vitrine são protótipos: os links entre elas funcionam e algumas respondem ao clique, mas nada é salvo nem cobrado.
+As telas da vitrine são protótipos: os links entre elas funcionam e algumas respondem ao clique, mas nada é salvo nem cobrado. A demonstração é outra coisa: as páginas gravam de verdade, num banco que só existe no navegador de quem visita. Falta ligar tudo a um servidor e a um Pix de verdade.
 
 **Dados de demonstração:** os filmes e as séries são reais. Canais, clientes, números, telefones, e-mails e códigos de TV são inventados.
 
 ## Como rodar
 
-Precisa do Node 24. Não usa banco de dados, e a única variável de ambiente é opcional.
+Precisa do Node 24. Não precisa instalar banco de dados, e a única variável de ambiente é opcional.
 
 ```bash
 git clone https://github.com/luucasviana/sofa-iptv.git
@@ -32,11 +32,34 @@ npm run dev
 
 Abra http://localhost:3210.
 
+### Testar a demonstração
+
+| Página      | O que faz                                                                               |
+| ----------- | --------------------------------------------------------------------------------------- |
+| `/c/ABC123` | O site, aberto pelo link de um parceiro. O cupom fica guardado para o pagamento         |
+| `/tv`       | Faz o papel da TV do cliente: mostra o código e a chave, e reage à lista e ao pagamento |
+| `/lista`    | O cliente cadastra a lista pelo celular                                                 |
+| `/assinar`  | O cliente escolhe o plano e recebe um Pix de mentira, que nenhum banco aceita           |
+| `/painel`   | O dono confirma pagamentos, libera TVs, cuida dos parceiros e muda os preços            |
+| `/parceiro` | O parceiro divulga o cupom, acompanha as vendas e pede o saque                          |
+
+Para ver uma venda inteira:
+
+1. Abra `/c/ABC123`, que guarda o cupom, e toque em **Testar 7 dias grátis**. A página da TV abre.
+2. Toque em **Assinar pelo celular**, escolha o Anual e pague com o Pix de mentira.
+3. Toque em **Já fiz o Pix**, entre como dono e confirme o pagamento.
+4. Entre como parceiro e veja a venda e o bônus.
+
+**Recomeçar a demonstração**, no alto de cada página, apaga tudo e volta aos dados de exemplo.
+
+### Comandos
+
 | Comando                              | O que faz                                                 |
 | ------------------------------------ | --------------------------------------------------------- |
 | `npm run dev`                        | Gera as telas e abre a vitrine em modo de desenvolvimento |
 | `npm run build` e `npm run start`    | Versão de produção, na mesma porta                        |
 | `npm run telas`                      | Gera as páginas das telas a partir de `design/`           |
+| `npm run banco`                      | Prepara o banco da demonstração a partir de `supabase/`   |
 | `npm run miniaturas`                 | Refaz as miniaturas. Rode depois de mudar uma tela        |
 | `npm run ds`                         | Confere se a interface só usa o design system             |
 | `npm run lint` e `npm run typecheck` | Estilo do código e tipos                                  |
@@ -69,10 +92,15 @@ design/                  as 84 telas (.dc.html) e o canvas.json, com título, ta
 design/titulos.json      filmes e séries das telas, com tipo, ano e id no TMDB
 scripts/gerar-telas.mjs  transforma design/ em páginas estáticas
 scripts/telas/           motor das telas, usado no gerador e no navegador
+scripts/gerar-banco.mjs  prepara os arquivos do banco que roda no navegador
 src/app/                 páginas da vitrine
+src/app/(demonstracao)/  páginas do site, da assinatura e dos painéis
+src/lib/dados/           única porta das páginas para os dados, uma função por operação
+src/lib/demonstracao/    o banco no navegador
 src/components/ui/       design system: componentes e catálogo
 src/components/vitrine/  peças da vitrine, montadas com ui/
 public/miniaturas/       imagens leves das telas
+supabase/                migrations, dados de exemplo, testes e o preparo da demonstração
 tests/                   testes no navegador
 ```
 
@@ -88,7 +116,19 @@ Para mudar uma tela, edite o arquivo em `design/` e rode `npm run telas`. Com o 
 
 ## Banco de dados
 
-A vitrine não usa banco. Ele é a base da parte web, em construção: as migrations ficam em `supabase/migrations/`, para um projeto do [Supabase](https://supabase.com).
+As migrations ficam em `supabase/migrations/`, para um projeto do [Supabase](https://supabase.com). A demonstração usa as mesmas migrations e o mesmo `supabase/seed.sql`, sem servidor nenhum.
+
+### Como a demonstração roda sem servidor
+
+O [PGlite](https://pglite.dev) é um Postgres compilado para rodar no navegador. Na primeira página que precisa de dados, ele baixa cerca de 7 MB, aplica as migrations e o seed e guarda o resultado no navegador (IndexedDB). As outras abas usam o mesmo banco.
+
+- Cada chamada entra no banco com o papel de quem pede: `anon` no site e `authenticated`, com o usuário certo, nos painéis. As regras de acesso valem como no Supabase: quem recusa é o banco, não só a página.
+- O que o Supabase já traz pronto e o PGlite não tem (papéis e usuários) é imitado em `supabase/demonstracao/simulado.sql`, que os testes também usam. Os acessos do dono e dos parceiros de exemplo estão em `acessos.sql`, sem senha.
+- As páginas só conhecem `src/lib/dados/`. Para ligar um Supabase, o que muda é o miolo dessas funções.
+- "Hoje" é sempre a data do banco, fixada em 03/12/2026 pelo seed.
+- A página inicial e o `/site` não baixam o banco. Os preços do `/site` vêm de `src/gerado/ofertas.json`, gerado das migrations.
+
+### Estrutura e testes do banco
 
 ```bash
 npm run test:db
@@ -125,7 +165,7 @@ O parceiro não passa por aqui: o dono cadastra no painel e envia um convite, qu
 
 ### Variáveis
 
-Ficam em `.env.local` e serão usadas pela parte web. A vitrine e o `test:db` não precisam delas.
+Ficam em `.env.local` e serão usadas quando a parte web for ligada ao Supabase. Hoje nada precisa delas.
 
 | Variável                               | Para que serve                                                                    |
 | -------------------------------------- | --------------------------------------------------------------------------------- |
@@ -154,7 +194,7 @@ Dinheiro é sempre em centavos. A TV e o site não leem tabela nenhuma: chamam f
 
 ## Ferramentas
 
-Next.js, React, TypeScript e Tailwind CSS. O Biome cuida do estilo do código e o Playwright dos testes.
+Next.js, React, TypeScript, Tailwind CSS e PGlite. O Biome cuida do estilo do código e o Playwright dos testes.
 
 ## Créditos
 

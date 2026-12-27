@@ -1,5 +1,6 @@
 import { BotaoLink } from "@/components/ui/botao";
 import { Selo, type Tom } from "@/components/ui/selo";
+import { Caminhos } from "@/components/vitrine/caminhos";
 import { Galeria } from "@/components/vitrine/galeria";
 import { Rodape } from "@/components/vitrine/rodape";
 import { Topo } from "@/components/vitrine/topo";
@@ -15,9 +16,10 @@ const ANDAMENTO: { parte: string; situacao: string; tom: Tom; detalhe: string }[
   },
   {
     parte: "Parte web",
-    situacao: "Em construção",
-    tom: "atencao",
-    detalhe: "Site, assinatura por Pix, painel do dono e painel do parceiro, com dados de exemplo.",
+    situacao: "Demonstração",
+    tom: "info",
+    detalhe:
+      "Site, cadastro da lista, assinatura e os dois painéis funcionam com dados inventados, no seu navegador. Falta ligar a um servidor e a um Pix de verdade.",
   },
   {
     parte: "App de TV",
@@ -44,14 +46,14 @@ export default function Inicio() {
             <div className="flex flex-col gap-5">
               <p className="max-w-[60ch] text-destaque text-texto">
                 O SofáIPTV é um player para Roku, Android TV, Google TV e TV Box. Você cadastra a
-                lista pelo celular e assiste na TV. Este é o projeto de design, com a parte web em
-                construção.
+                lista pelo celular e assiste na TV. O design está pronto e a parte web já funciona
+                em demonstração.
               </p>
               <div className="flex flex-wrap gap-3">
-                <BotaoLink variante="principal" href="#telas">
-                  Ver as {telas.length} telas
+                <BotaoLink variante="principal" href="#demonstracao">
+                  Testar a demonstração
                 </BotaoLink>
-                <BotaoLink href="#guia">Guia de design</BotaoLink>
+                <BotaoLink href="#telas">Ver as {telas.length} telas</BotaoLink>
               </div>
             </div>
           </div>
@@ -59,6 +61,8 @@ export default function Inicio() {
             <TvDaCapa telas={telasDaTv} />
           </div>
         </section>
+
+        <Caminhos />
 
         <section
           aria-labelledby="andamento"

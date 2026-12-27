@@ -10,6 +10,9 @@ export function Topo() {
           <Marca />
         </Link>
         <nav aria-label="Principal" className="-mr-4 flex">
+          <BotaoLink variante="discreto" href="/#demonstracao" className="max-sm:hidden">
+            Demonstração
+          </BotaoLink>
           <BotaoLink variante="discreto" href="/#telas">
             Telas
           </BotaoLink>

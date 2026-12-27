@@ -26,19 +26,37 @@ node scripts/ds-check.mjs --report docs/design-system-audit.md
 | Módulo | Exports |
 |---|---|
 | `abas.tsx` | Abas, Alternador, AlternadorLinks |
+| `avatar.tsx` | Avatar |
 | `aviso.tsx` | Aviso |
+| `barra.tsx` | Barra |
+| `botao-copiar.tsx` | BotaoCopiar |
 | `botao.tsx` | Botao, BotaoLink |
-| `campo.tsx` | AreaTexto, Campo, Selecao |
+| `campo.tsx` | AreaTexto, Campo, CampoBusca, Selecao |
 | `cartao.tsx` | Cartao |
 | `chip.tsx` | Chip |
+| `contador.tsx` | Contador |
 | `dialogo.tsx` | Dialogo |
 | `esqueleto.tsx` | Esqueleto |
 | `estado-vazio.tsx` | EstadoVazio |
+| `ficha.tsx` | Ficha |
+| `filtro.tsx` | Filtro |
+| `grafico-dias.tsx` | GraficoDias |
+| `indicador.tsx` | Indicador |
+| `interruptor.tsx` | Interruptor |
 | `linha-lista.tsx` | LinhaLista |
-| `marca.tsx` | Marca |
+| `link-para-copiar.tsx` | LinkParaCopiar |
+| `link-texto.tsx` | LinkTexto |
+| `marca.tsx` | Marca, Poltrona |
 | `miniatura.tsx` | Miniatura |
 | `moldura-tv.tsx` | MolduraTv |
+| `nota.tsx` | Nota |
+| `opcao.tsx` | Etiqueta, Opcao |
+| `paginacao.tsx` | Paginacao |
+| `passos.tsx` | Andamento, Passos |
+| `qr-de-mentira.tsx` | QrDeMentira |
+| `quadro.tsx` | Quadro |
 | `selo.tsx` | Selo |
+| `sinal.tsx` | Sinal |
 | `tabela.tsx` | Tabela |
 
 <!-- ds-catalog:end -->

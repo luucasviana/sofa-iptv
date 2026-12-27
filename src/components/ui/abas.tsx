@@ -4,7 +4,7 @@ import Link from "next/link";
 import { type KeyboardEvent, type ReactNode, useId, useState } from "react";
 import { classes } from "@/lib/classes";
 
-const TRILHO = "inline-flex w-fit rounded-cartao border border-borda bg-rebaixado p-0.5";
+const TRILHO = "inline-flex rounded-cartao border border-borda bg-rebaixado p-0.5";
 
 const item = (ativo: boolean) =>
   classes(
@@ -34,7 +34,12 @@ export function Abas({
 
   return (
     <div className="flex flex-col gap-4">
-      <div role="tablist" aria-label={rotulo} onKeyDown={aoTeclar} className={TRILHO}>
+      <div
+        role="tablist"
+        aria-label={rotulo}
+        onKeyDown={aoTeclar}
+        className={classes(TRILHO, "w-fit")}
+      >
         {abas.map((aba, i) => (
           <button
             key={aba.id}
@@ -64,14 +69,22 @@ export function Alternador<T extends string>({
   opcoes,
   valor,
   aoMudar,
+  larga,
+  quebra,
 }: {
   rotulo: string;
   opcoes: { valor: T; titulo: string; icone?: ReactNode }[];
   valor: T;
   aoMudar: (valor: T) => void;
+  /** Ocupa a largura toda, com as opções do mesmo tamanho. */
+  larga?: boolean;
+  /** Muitas opções: passa para outra linha quando não cabem. */
+  quebra?: boolean;
 }) {
   return (
-    <fieldset className={TRILHO}>
+    <fieldset
+      className={classes(TRILHO, larga ? "w-full *:flex-1" : "w-fit", quebra && "flex-wrap")}
+    >
       <legend className="sr-only">{rotulo}</legend>
       {opcoes.map((opcao) => (
         <button
@@ -98,7 +111,7 @@ export function AlternadorLinks({
   opcoes: { href: string; titulo: string; atual: boolean; icone?: ReactNode }[];
 }) {
   return (
-    <nav aria-label={rotulo} className={TRILHO}>
+    <nav aria-label={rotulo} className={classes(TRILHO, "w-fit")}>
       {opcoes.map((opcao) => (
         <Link
           key={opcao.href}

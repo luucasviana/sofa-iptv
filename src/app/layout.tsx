@@ -38,7 +38,7 @@ const gasoek = localFont({
 export const metadata: Metadata = {
   title: { default: "SofáIPTV: player de IPTV para a TV", template: "%s · SofáIPTV" },
   description:
-    "Projeto de design do SofáIPTV, um player de IPTV para Roku, Android TV, Google TV e TV Box. Veja as telas do app, do site e dos painéis.",
+    "SofáIPTV, um player de IPTV para Roku, Android TV, Google TV e TV Box. Teste a demonstração do site e dos painéis e veja todas as telas.",
   openGraph: { type: "website", locale: "pt_BR", siteName: "SofáIPTV" },
 };
 
@@ -46,7 +46,11 @@ export const viewport: Viewport = { themeColor: "#1e1f23", colorScheme: "dark" }
 
 export default function Raiz({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${plexSans.variable} ${plexMono.variable} ${gasoek.variable}`}>
+    <html
+      lang="pt-BR"
+      data-scroll-behavior="smooth"
+      className={`${plexSans.variable} ${plexMono.variable} ${gasoek.variable}`}
+    >
       <body>{children}</body>
     </html>
   );

@@ -32,6 +32,15 @@ const fila = grupos
   .flatMap((g) => g.secoes.flatMap((s) => s.telas))
   .map((t) => ({ slug: t.slug, arquivo: `${t.slug}.webp`, ...RECORTES[t.aparelho] }));
 fila.push({ slug: "inicio", arquivo: "capa.webp", recorte: [1920, 1080], largura: 1600 });
+// Fotos maiores da página do site, sempre com a capa genérica.
+for (const [slug, recorte] of [
+  ["tv-ao-vivo", [1920, 1080]],
+  ["filme", [1920, 1080]],
+  ["series", [1920, 1080]],
+  ["parceiro", [1440, 810]],
+]) {
+  fila.push({ slug, arquivo: `${slug}-grande.webp`, recorte, largura: 1280 });
+}
 
 const servidor = createServer(async (pedido, resposta) => {
   const caminho = join(PUBLICO, new URL(pedido.url, "http://x").pathname);
@@ -137,7 +146,7 @@ async function trabalhar() {
     await gravar(item.arquivo, await fotografar());
 
     const capas = await pagina.$$eval(CAPAS, acharCapas, item.recorte);
-    if (!capas.length || item.arquivo === "capa.webp") continue;
+    if (!capas.length || item.arquivo !== `${item.slug}.webp`) continue;
     const fotos = [];
     for (const cor of ["#000", "#fff"]) {
       await pagina.addStyleTag({

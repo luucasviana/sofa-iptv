@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Marca } from "@/components/ui/marca";
 
 const LINKS = [
+  { href: "/#demonstracao", titulo: "Demonstração" },
   { href: "/#telas", titulo: "Telas" },
   { href: "/#guia", titulo: "Guia de design" },
   { href: "/componentes", titulo: "Componentes" },

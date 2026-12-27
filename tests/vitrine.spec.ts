@@ -19,7 +19,7 @@ test.beforeEach(({ page }) => simularTmdb(page));
 test("abre a vitrine, entra numa tela de TV e avança", async ({ page }) => {
   await page.goto("/");
   await expect(titulo(page)).toHaveText("A sua lista de IPTV numa TV fácil de usar");
-  await expect(page.getByText("com a parte web em construção")).toBeVisible();
+  await expect(page.getByText("a parte web já funciona em demonstração")).toBeVisible();
   await expect(page.locator("iframe")).toHaveCount(1);
   await semRolagemLateral(page);
 

@@ -9,13 +9,14 @@
   },
   "scripts": {
     "telas": "node --env-file-if-exists=.env.local scripts/gerar-telas.mjs",
+    "banco": "node scripts/gerar-banco.mjs",
     "miniaturas": "node scripts/gerar-miniaturas.mjs",
-    "predev": "npm run telas",
+    "predev": "npm run telas && npm run banco",
     "dev": "next dev -p 3210",
-    "prebuild": "npm run telas",
+    "prebuild": "npm run telas && npm run banco",
     "build": "next build",
     "start": "next start -p 3210",
-    "typecheck": "npm run telas && next typegen && tsc --noEmit",
+    "typecheck": "npm run telas && npm run banco && next typegen && tsc --noEmit",
     "lint": "biome check .",
     "format": "biome check --write .",
     "ds": "node scripts/ds-check.mjs",
@@ -24,6 +25,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@electric-sql/pglite": "0.6.4",
     "lucide-react": "1.96.0",
     "next": "16.5.3",
     "react": "19.3.1",
@@ -31,7 +33,6 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
-    "@electric-sql/pglite": "0.6.4",
     "@electric-sql/pglite-pgtap": "0.1.4",
     "@fontsource/gasoek-one": "6.0.0",
     "@fontsource/ibm-plex-mono": "6.0.1",
