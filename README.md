@@ -4,7 +4,9 @@ Player de IPTV para Roku, Android TV, Google TV e TV Box. A pessoa cadastra a pr
 
 Este repositório tem o design completo do produto, uma vitrine para navegar por ele e a parte web funcionando em modo demonstração.
 
-![Tela de início do SofáIPTV](public/miniaturas/capa.webp)
+**Veja no ar: [sofaiptv-lv.vercel.app](https://sofaiptv-lv.vercel.app)**
+
+[![Tela de início do SofáIPTV](public/miniaturas/capa.webp)](https://sofaiptv-lv.vercel.app)
 
 ## Em que pé está
 
@@ -33,6 +35,8 @@ npm run dev
 Abra http://localhost:3210.
 
 ### Testar a demonstração
+
+Funciona no [site publicado](https://sofaiptv-lv.vercel.app/c/ABC123) ou no seu computador, com estas páginas:
 
 | Página      | O que faz                                                                               |
 | ----------- | --------------------------------------------------------------------------------------- |
