@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Canal ao vivo: player</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Gasoek+One&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#EEEFE9;text-decoration:none}a:hover{color:#FFFFFF}
+input::placeholder{color:#9EA096}
+@keyframes gira{to{transform:rotate(360deg)}}
+::selection{background:#F7A501;color:#1E1F23}
+*{scrollbar-color:#3D3F47 transparent}
+input,textarea{caret-color:#F7A501}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #F7A501;outline-offset:2px}
+[style*="box-shadow: 0 3px 0"],[style*="box-shadow: 0 4px 0"]{transition:transform .12s cubic-bezier(.16,1,.3,1),box-shadow .12s cubic-bezier(.16,1,.3,1)}
+[style*="box-shadow: 0 3px 0"]:active{transform:translateY(3px);box-shadow:0 0 0 transparent!important}
+[style*="box-shadow: 0 4px 0"]:active{transform:translateY(4px);box-shadow:0 0 0 transparent!important}
+@media (prefers-reduced-motion:reduce){[style*="box-shadow: 0 3px 0"],[style*="box-shadow: 0 4px 0"]{transition:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 1920px; height: 1080px; background: #0E0F11; color: #EEEFE9; font-family: 'IBM Plex Sans', system-ui, sans-serif; overflow: hidden; font-variant-numeric: tabular-nums">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: #1F2A2C; display: flex; align-items: center; justify-content: center; color: rgba(238, 239, 233, 0.1)"><svg width="200" height="200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"></rect><path d="M8 21h8"></path></svg></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; right: 0; height: 240px; background: linear-gradient(180deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0) 100%)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 560px; background: linear-gradient(0deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0) 100%)"></div>
+<header style="position: absolute; left: 96px; right: 96px; top: 56px; display: flex; align-items: center; justify-content: space-between"><a href="TvAoVivo.dc.html" aria-label="Voltar para os canais" style="width: 64px; height: 64px; flex-shrink: 0; border-radius: 12px; background: rgba(35, 36, 41, 0.8); border: 2px solid #3D3F47; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #D2D3CC; box-shadow: 0 4px 0 #3D3F47"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a><span style="font-size: 26px; color: #D2D3CC">12:04</span></header>
+<div style="position: absolute; left: 96px; right: 96px; bottom: 56px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; align-items: center; gap: 24px"><span aria-hidden="true" style="width: 132px; height: 80px; flex-shrink: 0; border-radius: 8px; background: #17323D; color: #CFE3EA; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700; letter-spacing: 0.04em">SZ12</span><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px"><span style="display: flex; align-items: center; gap: 14px; font-size: 24px; color: #D2D3CC"><span style="padding: 4px 12px; border-radius: 8px; background: #D5294A; color: #FFFFFF; font-size: 22px; font-weight: 700; letter-spacing: 0.06em">AO VIVO</span><span>Canal 1 · Sítio Zuca 12</span></span><h1 style="margin: 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 44px; font-weight: 700; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.02em">Sítio Zuca 12 [Câmera Principal]</h1></div><span style="flex-shrink: 0; display: flex; align-items: center; gap: 14px; font-size: 24px; color: #D2D3CC"><span style="display: flex; flex-direction: column; color: #B6B7AF"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span><span>Trocar de canal</span></span></div>
+<div style="display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 56px; align-items: start"><div style="display: flex; flex-direction: column; gap: 10px"><span style="display: flex; justify-content: space-between; gap: 24px; font-size: 22px; font-weight: 600; color: #B6B7AF"><span>Agora</span><span>12:00 – 14:00</span></span><span style="font-size: 30px; font-weight: 600">Ao vivo da sede</span><div role="progressbar" aria-label="Quanto do programa já passou" aria-valuemin="0" aria-valuemax="100" aria-valuenow="4" style="height: 6px; border-radius: 3px; background: rgba(238, 239, 233, 0.28)"><div style="width: 4%; height: 6px; border-radius: 3px; background: {{accent}}"></div></div></div><div style="display: flex; flex-direction: column; gap: 10px"><span style="display: flex; justify-content: space-between; gap: 24px; font-size: 22px; font-weight: 600; color: #B6B7AF"><span>A seguir</span><span>14:00 – 16:00</span></span><span style="font-size: 30px; color: #D2D3CC">Ao vivo da sede</span></div></div>
+<div style="display: flex; align-items: center; gap: 16px; padding-left: 8px"><a href="TvAoVivo.dc.html" style="height: 64px; padding: 0 26px; box-sizing: border-box; border-radius: 12px; border: 2px solid #3D3F47; background: rgba(35, 36, 41, 0.8); color: #D2D3CC; font: inherit; font-size: 24px; font-weight: 500; display: flex; align-items: center; gap: 12px; cursor: pointer; color: #EEEFE9; background: #2C2E34; outline: 4px solid #EEEFE9; outline-offset: 4px; box-shadow: 0 4px 0 #3D3F47"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"></path><path d="M4 6h.01M4 12h.01M4 18h.01"></path></svg><span>Canais</span></a><button type="button" style="height: 64px; padding: 0 26px; box-sizing: border-box; border-radius: 12px; border: 2px solid #3D3F47; background: rgba(35, 36, 41, 0.8); color: #D2D3CC; font: inherit; font-size: 24px; font-weight: 500; display: flex; align-items: center; gap: 12px; cursor: pointer; box-shadow: 0 4px 0 #3D3F47"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"></path></svg><span>Favoritar</span></button><button type="button" style="height: 64px; padding: 0 26px; box-sizing: border-box; border-radius: 12px; border: 2px solid #3D3F47; background: rgba(35, 36, 41, 0.8); color: #D2D3CC; font: inherit; font-size: 24px; font-weight: 500; display: flex; align-items: center; gap: 12px; cursor: pointer; box-shadow: 0 4px 0 #3D3F47"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Programação</span></button><button type="button" style="height: 64px; padding: 0 26px; box-sizing: border-box; border-radius: 12px; border: 2px solid #3D3F47; background: rgba(35, 36, 41, 0.8); color: #D2D3CC; font: inherit; font-size: 24px; font-weight: 500; display: flex; align-items: center; gap: 12px; cursor: pointer; box-shadow: 0 4px 0 #3D3F47"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M7 15h4M13 15h4M7 11h2M11 11h6"></path></svg><span>Áudio e legendas</span></button></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F7A501","options":["#F7A501","#589DF8","#36C46F","#F87A4C"]},"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#F7A501';
+    return {
+      accent: accent
+    };
+  }
+}
+</script>
+</body>
+</html>

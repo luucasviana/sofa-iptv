@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Busca sem resultado</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Gasoek+One&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#EEEFE9;text-decoration:none}a:hover{color:#FFFFFF}
+::selection{background:#F7A501;color:#1E1F23}
+*{scrollbar-color:#3D3F47 transparent}
+input,textarea{caret-color:#F7A501}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #F7A501;outline-offset:2px}
+[style*="box-shadow: 0 3px 0"],[style*="box-shadow: 0 4px 0"]{transition:transform .12s cubic-bezier(.16,1,.3,1),box-shadow .12s cubic-bezier(.16,1,.3,1)}
+[style*="box-shadow: 0 3px 0"]:active{transform:translateY(3px);box-shadow:0 0 0 transparent!important}
+[style*="box-shadow: 0 4px 0"]:active{transform:translateY(4px);box-shadow:0 0 0 transparent!important}
+@media (prefers-reduced-motion:reduce){[style*="box-shadow: 0 3px 0"],[style*="box-shadow: 0 4px 0"]{transition:none}}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; box-sizing: border-box; padding: 56px 96px 48px; background: #1E1F23; color: #EEEFE9; font-family: 'IBM Plex Sans', system-ui, sans-serif; display: flex; flex-direction: column; gap: 40px; overflow: hidden; font-variant-numeric: tabular-nums">
+<header style="display: flex; align-items: center; justify-content: space-between; height: 72px">
+<div style="display: flex; align-items: center; gap: 24px">
+<a href="Main.dc.html" aria-label="Voltar ao início" style="width: 64px; height: 64px; border-radius: 12px; background: #232429; border: 2px solid #3D3F47; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #D2D3CC; box-shadow: 0 4px 0 #3D3F47"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<h1 style="margin: 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 44px; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance">Buscar</h1>
+</div>
+<span style="font-size: 26px; color: #B6B7AF">12:04</span>
+</header>
+<div style="display: flex; gap: 56px; flex: 1; min-height: 0">
+<div style="width: 580px; flex-shrink: 0; box-sizing: border-box; padding: 32px; border-radius: 16px; background: #232429; display: flex; flex-direction: column; gap: 16px; align-self: flex-start">
+<label for="busca" style="font-size: 22px; color: #B6B7AF">Buscar por nome</label>
+<input id="busca" type="search" value="duna 3" style="height: 72px; box-sizing: border-box; padding: 0 24px; border-radius: 16px; border: 2px solid #3D3F47; background: #1E1F23; color: #EEEFE9; font: inherit; font-size: 32px">
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-top: 8px">
+<sc-for list="{{teclas}}" as="k" hint-placeholder-count="28">
+<button type="button" style="height: 64px; border-radius: 12px; border: none; background: #2C2E34; color: #EEEFE9; font: inherit; font-size: 26px; font-weight: 500; cursor: pointer">{{k.letra}}</button>
+</sc-for>
+<button type="button" style="grid-column: span 3; height: 64px; border-radius: 12px; border: none; background: #2C2E34; color: #D2D3CC; font: inherit; font-size: 22px; font-weight: 500; cursor: pointer">Espaço</button>
+<button type="button" style="grid-column: span 2; height: 64px; border-radius: 12px; border: none; background: #2C2E34; color: #D2D3CC; font: inherit; font-size: 22px; font-weight: 500; cursor: pointer">Apagar</button>
+<button type="button" style="grid-column: span 2; height: 64px; border-radius: 12px; border: none; background: #2C2E34; color: #D2D3CC; font: inherit; font-size: 22px; font-weight: 500; cursor: pointer">123</button>
+</div>
+</div>
+<section aria-labelledby="resultados" style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<h2 id="resultados" style="margin: 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 36px; font-weight: 600">Resultados para “duna 3”</h2>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 24px; padding: 0 8px 96px"><span aria-hidden="true" style="width: 120px; height: 120px; border-radius: 60px; background: #232429; border: 2px solid #3D3F47; box-sizing: border-box; color: #B6B7AF; display: flex; align-items: center; justify-content: center"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></span><h3 style="margin: 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 48px; font-weight: 700; line-height: 1.1">Nada encontrado</h3><p style="margin: 0; max-width: 860px; font-size: 28px; line-height: 1.45; color: #D2D3CC">Não há canal, filme nem série com esse nome na sua lista. Confira a escrita ou tente só uma parte do nome.</p><div style="display: flex; align-items: center; gap: 24px; padding-top: 8px"><button type="button" style="height: 72px; padding: 0 34px; box-sizing: border-box; border-radius: 12px; border: 0; background: {{accent}}; color: #1E1F23; font: inherit; font-size: 26px; font-weight: 700; display: flex; align-items: center; gap: 12px; cursor: pointer; white-space: nowrap; outline: 4px solid #EEEFE9; outline-offset: 4px; box-shadow: 0 4px 0 color-mix(in oklch, {{accent}} 68%, #1E1F23)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span>Buscar outro nome</span></button><button type="button" style="height: 72px; padding: 0 30px; box-sizing: border-box; border-radius: 12px; border: 2px solid #3D3F47; background: #232429; color: #EEEFE9; font: inherit; font-size: 26px; font-weight: 600; display: flex; align-items: center; gap: 12px; cursor: pointer; white-space: nowrap; box-shadow: 0 4px 0 #3D3F47"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"></path><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg><span>Atualizar lista</span></button></div><p style="margin: 0; display: flex; gap: 12px; font-size: 24px; line-height: 1.45; color: #B6B7AF"><span style="display: flex; padding-top: 4px; color: #9EA096"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg></span><span>Título novo só aparece depois de atualizar a lista.</span></p></div>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F7A501","options":["#F7A501","#589DF8","#36C46F","#F87A4C"]},"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#F7A501';
+    const filmes = [
+      { titulo: 'Cidade de Deus', tom: '#3B2F2A', foco: true, href: 'Filme.dc.html' },
+      { titulo: 'Cidade de Deus: 10 Anos Depois', tom: '#33353C' },
+      { titulo: 'Cidade dos Sonhos', tom: '#2F2B36' }
+    ];
+    return {
+      accent: accent,
+      teclas: 'abcdefghijklmnopqrstuvwxyzç-'.split('').map((letra) => ({ letra })),
+      filmes: filmes.map((f) => ({
+        ...f,
+        href: f.href ?? '#',
+        anel: f.foco ? accent : 'transparent',
+        escala: f.foco ? 'scale(1.05)' : 'none',
+        sombra: f.foco ? '0 20px 48px rgba(0, 0, 0, 0.6)' : 'none',
+        corTitulo: f.foco ? '#FFFFFF' : '#D2D3CC'
+      })),
+      series: [
+        { titulo: 'Cidade de Deus: A Luta Não Para', tom: '#283330' },
+        { titulo: 'Cidade Invisível', tom: '#3A2E33' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

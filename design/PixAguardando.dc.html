@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Celular: aguardando confirmação</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Gasoek+One&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#EEEFE9;text-decoration:none}a:hover{color:#FFFFFF}
+::selection{background:#F7A501;color:#1E1F23}
+*{scrollbar-color:#3D3F47 transparent}
+input,textarea{caret-color:#F7A501}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #F7A501;outline-offset:2px}
+[style*="box-shadow: 0 3px 0"],[style*="box-shadow: 0 4px 0"]{transition:transform .12s cubic-bezier(.16,1,.3,1),box-shadow .12s cubic-bezier(.16,1,.3,1)}
+[style*="box-shadow: 0 3px 0"]:active{transform:translateY(3px);box-shadow:0 0 0 transparent!important}
+[style*="box-shadow: 0 4px 0"]:active{transform:translateY(4px);box-shadow:0 0 0 transparent!important}
+@media (prefers-reduced-motion:reduce){[style*="box-shadow: 0 3px 0"],[style*="box-shadow: 0 4px 0"]{transition:none}}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 844px; box-sizing: border-box; padding: 20px 20px 28px; background: #1E1F23; color: #EEEFE9; font-family: 'IBM Plex Sans', system-ui, sans-serif; display: flex; flex-direction: column; gap: 20px; font-variant-numeric: tabular-nums">
+<header style="display: flex; align-items: center; gap: 12px; height: 40px">
+<a href="Pix.dc.html" aria-label="Voltar" style="width: 40px; height: 40px; border-radius: 6px; background: #232429; border: 1px solid #3D3F47; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #D2D3CC; box-shadow: 0 3px 0 #3D3F47"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<span style="font-size: 17px; font-weight: 600">Pagamento</span>
+</header>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 8px; text-align: center">
+<a href="PixOk.dc.html" aria-label="Ver o pagamento confirmado" style="width: 88px; height: 88px; border-radius: 44px; background: color-mix(in oklch, {{accent}} 18%, #232429); color: {{accent}}; display: flex; align-items: center; justify-content: center"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></a>
+<h1 style="margin: 4px 0 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 28px; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance">Recebemos o seu aviso</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #D2D3CC">Agora vamos conferir o seu Pix. Assim que o pagamento for confirmado, a TV libera sozinha.</p>
+</div>
+<ol aria-label="Andamento do pedido nº 1046" style="margin: 0; padding: 16px 16px 2px; list-style: none; border-radius: 8px; background: #232429; border: 1px solid #3D3F47; display: flex; flex-direction: column">
+<sc-for list="{{passos}}" as="p" hint-placeholder-count="5">
+<li style="display: flex; gap: 12px">
+<span aria-hidden="true" style="width: 24px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center">
+<span style="width: 24px; height: 24px; flex-shrink: 0; box-sizing: border-box; border-radius: 12px; border: 2px solid {{p.borda}}; background: {{p.fundo}}; color: #1E1F23; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{p.feito}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></sc-if>
+<sc-if value="{{p.agora}}" hint-placeholder-val="{{ false }}"><span style="width: 8px; height: 8px; border-radius: 4px; background: {{accent}}"></span></sc-if>
+</span>
+<span style="flex: 1; width: 2px; min-height: 14px; background: {{p.linha}}"></span>
+</span>
+<span style="display: flex; flex-direction: column; gap: 2px; padding: 2px 0 16px">
+<span style="font-size: 15px; font-weight: 600; color: {{p.corTitulo}}">{{p.titulo}}</span>
+<span style="font-size: 13px; color: #9EA096">{{p.detalhe}}</span>
+</span>
+</li>
+</sc-for>
+</ol>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #9EA096; text-align: center">Pode fechar esta página. A confirmação também chega no seu e-mail.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F7A501","options":["#F7A501","#589DF8","#36C46F","#F87A4C"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#F7A501';
+    const passos = [
+      { titulo: 'Plano escolhido', detalhe: 'Anual com cupom ABC123', estado: 'feito' },
+      { titulo: 'Pix gerado', detalhe: 'Pedido nº 1046 · R$ 62,91', estado: 'feito' },
+      { titulo: 'Você avisou que pagou', detalhe: 'Hoje, 10:43', estado: 'feito' },
+      { titulo: 'Confirmação do pagamento', detalhe: 'Estamos conferindo o seu Pix', estado: 'agora' },
+      { titulo: 'TV liberada', detalhe: 'Aparelho 0E:10:20:30:40:5D', estado: 'depois' }
+    ];
+    return {
+      accent: accent,
+      passos: passos.map((p, i) => ({
+        ...p,
+        feito: p.estado === 'feito',
+        agora: p.estado === 'agora',
+        borda: p.estado === 'feito' ? '#36C46F' : p.estado === 'agora' ? accent : '#4A4C55',
+        fundo: p.estado === 'feito' ? '#36C46F' : 'transparent',
+        corTitulo: p.estado === 'depois' ? '#B6B7AF' : '#EEEFE9',
+        linha: i === passos.length - 1 ? 'transparent' : p.estado === 'feito' ? '#36C46F' : '#3D3F47'
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

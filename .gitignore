@@ -1,0 +1,29 @@
+# dependências
+/node_modules
+
+# next
+/.next
+/out
+next-env.d.ts
+*.tsbuildinfo
+
+# gerado por npm run telas
+/public/quadros
+/src/gerado
+
+# testes
+/test-results
+/playwright-report
+
+# ambiente e segredos
+.env*
+!.env.example
+*.pem
+.vercel
+
+# sistema e editor
+.DS_Store
+Thumbs.db
+.idea
+.vscode
+npm-debug.log*

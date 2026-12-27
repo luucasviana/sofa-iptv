@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Celular: cadastrar a lista</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Gasoek+One&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#EEEFE9;text-decoration:none}a:hover{color:#FFFFFF}
+input::placeholder{color:#9EA096}
+@keyframes gira{to{transform:rotate(360deg)}}
+::selection{background:#F7A501;color:#1E1F23}
+*{scrollbar-color:#3D3F47 transparent}
+input,textarea{caret-color:#F7A501}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #F7A501;outline-offset:2px}
+[style*="box-shadow: 0 3px 0"],[style*="box-shadow: 0 4px 0"]{transition:transform .12s cubic-bezier(.16,1,.3,1),box-shadow .12s cubic-bezier(.16,1,.3,1)}
+[style*="box-shadow: 0 3px 0"]:active{transform:translateY(3px);box-shadow:0 0 0 transparent!important}
+[style*="box-shadow: 0 4px 0"]:active{transform:translateY(4px);box-shadow:0 0 0 transparent!important}
+@media (prefers-reduced-motion:reduce){[style*="box-shadow: 0 3px 0"],[style*="box-shadow: 0 4px 0"]{transition:none}}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 844px; box-sizing: border-box; padding: 20px 20px 32px; background: #1E1F23; color: #EEEFE9; font-family: 'IBM Plex Sans', system-ui, sans-serif; display: flex; flex-direction: column; gap: 20px; font-variant-numeric: tabular-nums">
+<header style="display: flex; align-items: center; gap: 10px; height: 40px"><span style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 8px; background: {{accent}}; display: flex; align-items: center; justify-content: center"><svg width="24" height="26" viewBox="14 13 92 98" aria-hidden="true" style="flex-shrink: 0"><path d="M31 19 Q60 24 89 19 Q96 18.5 95.5 25.5 L90.4 57.4 A16 16 0 0 1 84 88 L80 103 Q77.5 106 75 103 L73 88 H47 L45 103 Q42.5 106 40 103 L36 88 A16 16 0 0 1 29.6 57.4 L24.5 25.5 Q24 18.5 31 19 Z" style="fill: #1E1F23; stroke: #1E1F23; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round"></path><path d="M52 35 L52 61 L74 48 Z" style="fill: {{accent}}; stroke: {{accent}}; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round"></path></svg></span><span role="img" aria-label="SofáIPTV" style="display: flex; align-items: baseline; gap: 6px; white-space: nowrap"><span aria-hidden="true" style="font-family: 'Gasoek One', 'IBM Plex Sans', sans-serif; font-weight: 400; font-size: 22px; line-height: 1">SOFÁ</span><span aria-hidden="true" style="font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 18px; font-weight: 400; line-height: 1; color: {{accent}}">IPTV</span></span></header>
+<div style="display: flex; flex-direction: column; gap: 6px"><h1 style="margin: 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 28px; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance">Cadastrar lista</h1><p style="margin: 0; font-size: 16px; line-height: 1.5; color: #B6B7AF">Digite os dados da sua lista. A TV recebe e carrega tudo sozinha.</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 8px; background: #232429; border: 1px solid #3D3F47"><span style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 8px; background: #2C2E34; color: {{accent}}; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"></rect><path d="M8 21h8"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #9EA096">Sua TV</span><span style="font-size: 18px; font-weight: 600; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; font-family: 'IBM Plex Mono', ui-monospace, monospace">0E:10:20:30:40:5D</span><span style="font-size: 14px; color: #B6B7AF">Chave 402816</span></span><span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 14px; background: color-mix(in oklch, #36C46F 18%, #232429); font-size: 13px; font-weight: 600; white-space: nowrap"><span style="display: flex; color: #36C46F"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>Encontrada</span></div><span style="font-size: 13px; color: #9EA096">Não é a sua TV? <a href="ListaCodigo.dc.html" style="color: #B6B7AF; text-decoration: underline">Digitar outro código</a></span></div>
+<div role="radiogroup" aria-label="Tipo de lista" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 8px; background: #232429; border: 1px solid #3D3F47">
+<sc-for list="{{tipos}}" as="t" hint-placeholder-count="2">
+<button type="button" role="radio" aria-checked="{{t.marcado}}" onClick="{{ t.escolher }}" style="height: 44px; padding: 0; border: 0; border-radius: 6px; background: {{t.fundo}}; color: {{t.cor}}; font: inherit; font-size: 15px; font-weight: {{t.peso}}; cursor: pointer">{{t.nome}}</button>
+</sc-for>
+</div>
+<sc-if value="{{porSenha}}" hint-placeholder-val="{{ true }}">
+<form aria-label="Dados da lista" style="display: flex; flex-direction: column; gap: 16px"><label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #B6B7AF">Endereço do servidor</span><input type="text" value="http://servidor.example.com:8080" style="height: 52px; min-width: 0; box-sizing: border-box; padding: 0 14px; border-radius: 8px; border: 1px solid #3D3F47; background: #232429; color: #EEEFE9; font: inherit; font-size: 16px"></label><label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #B6B7AF">Usuário</span><input type="text" value="usuario1" style="height: 52px; min-width: 0; box-sizing: border-box; padding: 0 14px; border-radius: 8px; border: 1px solid #3D3F47; background: #232429; color: #EEEFE9; font: inherit; font-size: 16px"></label><label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #B6B7AF">Senha</span><input type="password" value="12345678" style="height: 52px; min-width: 0; box-sizing: border-box; padding: 0 14px; border-radius: 8px; border: 1px solid #3D3F47; background: #232429; color: #EEEFE9; font: inherit; font-size: 16px"></label></form>
+</sc-if>
+<sc-if value="{{porLink}}" hint-placeholder-val="{{ false }}">
+<form aria-label="Dados da lista" style="display: flex; flex-direction: column; gap: 16px"><label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #B6B7AF">Link da lista</span><input type="text" value="http://servidor.example.com/lista.m3u" style="height: 52px; min-width: 0; box-sizing: border-box; padding: 0 14px; border-radius: 8px; border: 1px solid #3D3F47; background: #232429; color: #EEEFE9; font: inherit; font-size: 16px"></label><label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #B6B7AF">Link da programação dos canais (opcional)</span><input type="text" placeholder="Deixe em branco se não tiver" style="height: 52px; min-width: 0; box-sizing: border-box; padding: 0 14px; border-radius: 8px; border: 1px solid #3D3F47; background: #232429; color: #EEEFE9; font: inherit; font-size: 16px"><span style="font-size: 13px; color: #9EA096">Mostra o que está passando em cada canal.</span></label></form>
+</sc-if>
+<a href="ListaCelOk.dc.html" style="margin-top: 4px; height: 56px; border-radius: 6px; background: {{accent}}; color: #1E1F23; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 3px 0 color-mix(in oklch, {{accent}} 68%, #1E1F23)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"></rect><path d="M8 21h8"></path></svg><span>Enviar para a TV</span></a>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #9EA096; text-align: center">Não precisa criar conta: a lista fica guardada com o código e a chave da sua TV.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F7A501","options":["#F7A501","#589DF8","#36C46F","#F87A4C"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#F7A501';
+    const tipo = (this.state || {}).tipo || 'senha';
+    const tipos = [
+      { chave: 'senha', nome: 'Usuário e senha' },
+      { chave: 'link', nome: 'Link M3U' }
+    ];
+    return {
+      accent: accent,
+      porSenha: tipo === 'senha',
+      porLink: tipo === 'link',
+      tipos: tipos.map((t) => ({ ...t, marcado: t.chave === tipo ? 'true' : 'false', fundo: t.chave === tipo ? '#3D3F47' : 'transparent', cor: t.chave === tipo ? '#EEEFE9' : '#B6B7AF', peso: t.chave === tipo ? '600' : '500', escolher: () => this.setState({ tipo: t.chave }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

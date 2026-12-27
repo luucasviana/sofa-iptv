@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Filmes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Gasoek+One&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#EEEFE9;text-decoration:none}a:hover{color:#FFFFFF}
+::selection{background:#F7A501;color:#1E1F23}
+*{scrollbar-color:#3D3F47 transparent}
+input,textarea{caret-color:#F7A501}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #F7A501;outline-offset:2px}
+[style*="box-shadow: 0 3px 0"],[style*="box-shadow: 0 4px 0"]{transition:transform .12s cubic-bezier(.16,1,.3,1),box-shadow .12s cubic-bezier(.16,1,.3,1)}
+[style*="box-shadow: 0 3px 0"]:active{transform:translateY(3px);box-shadow:0 0 0 transparent!important}
+[style*="box-shadow: 0 4px 0"]:active{transform:translateY(4px);box-shadow:0 0 0 transparent!important}
+@media (prefers-reduced-motion:reduce){[style*="box-shadow: 0 3px 0"],[style*="box-shadow: 0 4px 0"]{transition:none}}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; box-sizing: border-box; padding: 56px 96px 48px; background: #1E1F23; color: #EEEFE9; font-family: 'IBM Plex Sans', system-ui, sans-serif; display: flex; flex-direction: column; gap: 40px; overflow: hidden; font-variant-numeric: tabular-nums">
+<header style="display: flex; align-items: center; justify-content: space-between; height: 72px">
+<div style="display: flex; align-items: center; gap: 20px">
+<a href="Main.dc.html" aria-label="Voltar ao início" style="width: 64px; height: 64px; border-radius: 12px; background: #232429; border: 2px solid #3D3F47; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #D2D3CC; box-shadow: 0 4px 0 #3D3F47"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<nav aria-label="Seções" style="display: flex; gap: 12px">
+<a href="TvAoVivo.dc.html" style="height: 64px; padding: 0 30px; border-radius: 12px; display: flex; align-items: center; font-size: 28px; font-weight: 500; color: #B6B7AF">TV ao vivo</a>
+<a href="Filmes.dc.html" aria-current="page" style="height: 64px; padding: 0 30px; border-radius: 12px; display: flex; align-items: center; font-size: 28px; font-weight: 600; background: #EEEFE9; color: #1E1F23; box-shadow: 0 4px 0 #9EA096">Filmes</a>
+<a href="Series.dc.html" style="height: 64px; padding: 0 30px; border-radius: 12px; display: flex; align-items: center; font-size: 28px; font-weight: 500; color: #B6B7AF">Séries</a>
+</nav>
+</div>
+<div style="display: flex; align-items: center; gap: 28px">
+<a href="Busca.dc.html" style="height: 64px; padding: 0 28px; border-radius: 12px; background: #232429; border: 2px solid #3D3F47; box-sizing: border-box; display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 500; color: #D2D3CC; box-shadow: 0 4px 0 #3D3F47"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg><span>Buscar</span></a>
+<span style="font-size: 26px; color: #B6B7AF">12:04</span>
+</div>
+</header>
+<div style="display: flex; gap: 40px; flex: 1; min-height: 0">
+<nav aria-label="Categorias" style="width: 340px; flex-shrink: 0; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{categorias}}" as="c" hint-placeholder-count="5">
+<button type="button" style="height: 68px; padding: 0 24px; border-radius: 12px; border: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; font: inherit; font-size: 26px; font-weight: {{c.peso}}; background: {{c.fundo}}; color: {{c.cor}}; cursor: pointer; text-align: left">
+<span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.nome}}</span>
+<span style="font-size: 22px; color: {{c.corNum}}">{{c.num}}</span>
+</button>
+</sc-for>
+</nav>
+<section aria-labelledby="titulo-lista" style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 28px; overflow: hidden">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<div style="display: flex; align-items: baseline; gap: 16px">
+<h1 id="titulo-lista" style="margin: 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 44px; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance">Todos os filmes</h1>
+<span style="font-size: 26px; color: #9EA096">12.350</span>
+</div>
+<button type="button" style="height: 60px; padding: 0 24px; border-radius: 12px; border: 2px solid #3D3F47; background: #232429; color: #D2D3CC; font: inherit; font-size: 24px; display: flex; align-items: center; gap: 10px; cursor: pointer; box-shadow: 0 4px 0 #3D3F47"><span>Ordenar: recém-adicionados</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px; align-items: start">
+<sc-for list="{{linha1}}" as="f" hint-placeholder-count="5">
+<a href="{{f.href}}" style="display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<span data-capa="{{f.titulo}}" style="height: 366px; border-radius: 16px; background: {{f.tom}}; display: flex; align-items: center; justify-content: center; color: rgba(238, 239, 233, 0.2); outline: 5px solid {{f.anel}}; outline-offset: 5px; transform: {{f.escala}}; box-shadow: {{f.sombra}}"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M7 3v18"></path><path d="M17 3v18"></path><path d="M3 8h4"></path><path d="M3 16h4"></path><path d="M17 8h4"></path><path d="M17 16h4"></path></svg></span>
+<span style="font-size: 26px; font-weight: 600; line-height: 1.25; color: {{f.corTitulo}}; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{f.titulo}}</span>
+<sc-if value="{{f.temNota}}" hint-placeholder-val="{{ true }}">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 22px; color: #B6B7AF"><span style="display: flex; color: {{f.corEstrela}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg></span><span>{{f.nota}}</span></span>
+</sc-if>
+<sc-if value="{{f.semNota}}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 22px; color: #9EA096">Sem nota</span>
+</sc-if>
+</a>
+</sc-for>
+<sc-for list="{{linha2}}" as="t" hint-placeholder-count="5">
+<span data-capa="{{t.titulo}}" aria-hidden="true" style="display: block; height: 366px; border-radius: 16px; background: {{t.tom}}"></span>
+</sc-for>
+</div>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F7A501","options":["#F7A501","#589DF8","#36C46F","#F87A4C"]},"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#F7A501';
+    const categorias = [
+      { nome: 'Continuar assistindo', num: '1' },
+      { nome: 'Todos', num: '12.350', sel: true },
+      { nome: 'Favoritos', num: '0' },
+      { nome: 'Lançamentos 2026', num: '512' },
+      { nome: 'Ação', num: '1.375' }
+    ];
+    const filmes = [
+      { titulo: 'Cidade de Deus', nota: '8,4', tom: '#3B2F2A', foco: true, href: 'Filme.dc.html' },
+      { titulo: 'Street Fighter', nota: '6,5', tom: '#3A2E33' },
+      { titulo: 'O Menino', nota: '7,8', tom: '#2E3436' },
+      { titulo: 'Quasímodo: A Alma de Paris', nota: '6,6', tom: '#33353C' },
+      { titulo: 'Muito Prazer', nota: '8,0', tom: '#2F2B36' }
+    ];
+    return {
+      categorias: categorias.map((c) => ({
+        ...c,
+        fundo: c.sel ? '#2C2E34' : 'transparent',
+        cor: c.sel ? '#EEEFE9' : '#B6B7AF',
+        corNum: c.sel ? accent : '#9EA096',
+        peso: c.sel ? 600 : 500
+      })),
+      linha1: filmes.map((f) => ({
+        ...f,
+        href: f.href ?? '#',
+        temNota: Boolean(f.nota),
+        semNota: !f.nota,
+        corEstrela: accent,
+        anel: f.foco ? accent : 'transparent',
+        escala: f.foco ? 'scale(1.05)' : 'none',
+        sombra: f.foco ? '0 20px 48px rgba(0, 0, 0, 0.6)' : 'none',
+        corTitulo: f.foco ? '#FFFFFF' : '#D2D3CC'
+      })),
+      linha2: [
+        { titulo: 'Central do Brasil', tom: '#283330' },
+        { titulo: 'O Auto da Compadecida', tom: '#3A2E33' },
+        { titulo: 'Tropa de Elite', tom: '#33353C' },
+        { titulo: 'Bacurau', tom: '#2E3436' },
+        { titulo: 'Ainda Estou Aqui', tom: '#3B2F2A' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

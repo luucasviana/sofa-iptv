@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Celular: escolher o plano</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Gasoek+One&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#EEEFE9;text-decoration:none}a:hover{color:#FFFFFF}
+input::placeholder{color:#8B8D84}
+::selection{background:#F7A501;color:#1E1F23}
+*{scrollbar-color:#3D3F47 transparent}
+input,textarea{caret-color:#F7A501}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #F7A501;outline-offset:2px}
+[style*="box-shadow: 0 3px 0"],[style*="box-shadow: 0 4px 0"]{transition:transform .12s cubic-bezier(.16,1,.3,1),box-shadow .12s cubic-bezier(.16,1,.3,1)}
+[style*="box-shadow: 0 3px 0"]:active{transform:translateY(3px);box-shadow:0 0 0 transparent!important}
+[style*="box-shadow: 0 4px 0"]:active{transform:translateY(4px);box-shadow:0 0 0 transparent!important}
+@media (prefers-reduced-motion:reduce){[style*="box-shadow: 0 3px 0"],[style*="box-shadow: 0 4px 0"]{transition:none}}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1760px; box-sizing: border-box; padding: 20px 20px 32px; background: #1E1F23; color: #EEEFE9; font-family: 'IBM Plex Sans', system-ui, sans-serif; display: flex; flex-direction: column; gap: 24px; font-variant-numeric: tabular-nums">
+<header style="display: flex; align-items: center; justify-content: space-between; height: 40px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 8px; background: {{accent}}; display: flex; align-items: center; justify-content: center"><svg width="24" height="26" viewBox="14 13 92 98" aria-hidden="true" style="flex-shrink: 0"><path d="M31 19 Q60 24 89 19 Q96 18.5 95.5 25.5 L90.4 57.4 A16 16 0 0 1 84 88 L80 103 Q77.5 106 75 103 L73 88 H47 L45 103 Q42.5 106 40 103 L36 88 A16 16 0 0 1 29.6 57.4 L24.5 25.5 Q24 18.5 31 19 Z" style="fill: #1E1F23; stroke: #1E1F23; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round"></path><path d="M52 35 L52 61 L74 48 Z" style="fill: {{accent}}; stroke: {{accent}}; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round"></path></svg></span>
+<span role="img" aria-label="SofáIPTV" style="display: flex; align-items: baseline; gap: 6px; white-space: nowrap"><span aria-hidden="true" style="font-family: 'Gasoek One', 'IBM Plex Sans', sans-serif; font-weight: 400; font-size: 22px; line-height: 1">SOFÁ</span><span aria-hidden="true" style="font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 18px; font-weight: 400; line-height: 1; color: {{accent}}">IPTV</span></span>
+</div>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #9EA096"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><span>Pagamento seguro</span></span>
+</header>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 28px; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance">Assinar o SofáIPTV</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #B6B7AF">Escolha o plano e pague com Pix. A TV é liberada assim que o pagamento for confirmado.</p>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 8px; background: #232429; border: 1px solid #3D3F47">
+<span style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 8px; background: #2C2E34; color: {{accent}}; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"></rect><path d="M8 21h8"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font-size: 13px; color: #9EA096">Aparelho</span>
+<span style="font-size: 18px; font-weight: 600; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; font-family: 'IBM Plex Mono', ui-monospace, monospace">0E:10:20:30:40:5D</span>
+</span>
+</div>
+<section aria-labelledby="t-plano" style="display: flex; flex-direction: column; gap: 12px">
+<h2 id="t-plano" style="margin: 0; font-size: 18px; font-weight: 600">Plano</h2>
+<div role="radiogroup" aria-labelledby="t-plano" style="display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{planos}}" as="p" hint-placeholder-count="3">
+<button type="button" role="radio" aria-checked="{{p.ariaMarcado}}" style="position: relative; width: 100%; min-height: 72px; box-sizing: border-box; padding: 14px 16px; border-radius: 8px; border: 2px solid {{p.borda}}; background: {{p.fundo}}; color: #EEEFE9; font: inherit; text-align: left; display: flex; align-items: center; gap: 14px; cursor: pointer">
+<sc-if value="{{p.destaque}}" hint-placeholder-val="{{ false }}">
+<span style="position: absolute; right: 14px; top: -11px; padding: 3px 10px; border-radius: 999px; background: {{accent}}; color: #1E1F23; font-size: 13px; font-weight: 700">Mais vantajoso</span>
+</sc-if>
+<span aria-hidden="true" style="width: 22px; height: 22px; flex-shrink: 0; box-sizing: border-box; border-radius: 11px; border: 2px solid {{p.radioBorda}}; display: flex; align-items: center; justify-content: center"><span style="width: 10px; height: 10px; border-radius: 5px; background: {{p.radioPonto}}"></span></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 16px; font-weight: 600">{{p.nome}}</span>
+<span style="font-size: 14px; color: {{p.corDetalhe}}">{{p.detalhe}}</span>
+</span>
+<span style="font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 20px; font-weight: 700; white-space: nowrap">{{p.preco}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+<section aria-labelledby="t-pagamento" style="display: flex; flex-direction: column; gap: 12px">
+<h2 id="t-pagamento" style="margin: 0; font-size: 18px; font-weight: 600">Forma de pagamento</h2>
+<div style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 8px; border: 2px solid {{accent}}; background: color-mix(in oklch, {{accent}} 12%, #232429)">
+<span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 8px; background: #2C2E34; color: {{accent}}; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"></path><path d="M12 8.5l3.5 3.5-3.5 3.5-3.5-3.5z"></path></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600">Pix</span><span style="font-size: 14px; color: #B6B7AF">TV liberada após a confirmação</span></span>
+<span style="display: flex; color: {{accent}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+</div>
+</section>
+<section aria-labelledby="t-dados" style="display: flex; flex-direction: column; gap: 16px">
+<h2 id="t-dados" style="margin: 0; font-size: 18px; font-weight: 600">Seus dados</h2>
+<sc-for list="{{campos}}" as="c" hint-placeholder-count="3">
+<label style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 14px; color: #B6B7AF">{{c.rotulo}}</span>
+<input type="{{c.tipo}}" placeholder="{{c.exemplo}}" style="height: 52px; box-sizing: border-box; padding: 0 14px; border-radius: 8px; border: 1px solid #3D3F47; background: #232429; color: #EEEFE9; font: inherit; font-size: 16px">
+<sc-if value="{{c.temAjuda}}" hint-placeholder-val="{{ true }}">
+<span style="font-size: 13px; color: #9EA096">{{c.ajuda}}</span>
+</sc-if>
+</label>
+</sc-for>
+</section>
+<section aria-labelledby="t-cupom" style="display: flex; flex-direction: column; gap: 12px">
+<h2 id="t-cupom" style="margin: 0; font-size: 18px; font-weight: 600">Cupom de desconto <span style="font-weight: 400; color: #9EA096">(opcional)</span></h2>
+<div style="display: flex; gap: 10px">
+<label style="flex: 1; min-width: 0; height: 52px; box-sizing: border-box; padding: 0 14px; border-radius: 8px; border: 2px solid #36C46F; background: #232429; display: flex; align-items: center; gap: 10px">
+<span style="display: flex; color: #36C46F"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+<input type="text" value="ABC123" aria-label="Cupom de desconto" autocapitalize="characters" style="flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; color: #EEEFE9; font: inherit; font-size: 16px; font-weight: 600; letter-spacing: 0.06em">
+</label>
+<button type="button" style="height: 52px; padding: 0 16px; box-sizing: border-box; border-radius: 6px; border: 1px solid #3D3F47; background: #232429; color: #EEEFE9; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; box-shadow: 0 3px 0 #3D3F47">Remover</button>
+</div>
+<p style="margin: 0; font-size: 14px; color: #D2D3CC">Cupom aplicado: 10% de desconto.</p>
+</section>
+<section aria-label="Resumo" style="display: flex; flex-direction: column; gap: 12px; padding: 18px 16px; border-radius: 8px; background: #232429; border: 1px solid #3D3F47">
+<div style="display: flex; justify-content: space-between; font-size: 15px; color: #D2D3CC"><span>Plano Anual</span><span>R$ 69,90</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 15px; color: #D2D3CC"><span>Cupom ABC123 (10%)</span><span style="color: #36C46F">−R$ 6,99</span></div>
+<div style="height: 1px; background: #3D3F47"></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 18px; font-weight: 700">Total</span><span style="font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 26px; font-weight: 700">R$ 62,91</span></div>
+<p style="margin: 0; font-size: 14px; color: #B6B7AF">Ativo até 03/12/2027 depois que o pagamento for confirmado.</p>
+</section>
+<a href="Pix.dc.html" style="height: 56px; border-radius: 6px; background: {{accent}}; color: #1E1F23; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 3px 0 color-mix(in oklch, {{accent}} 68%, #1E1F23)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"></path><path d="M12 8.5l3.5 3.5-3.5 3.5-3.5-3.5z"></path></svg><span>Pagar R$ 62,91 com Pix</span></a>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; color: #9EA096; text-align: center">
+<span>Pagamento único, sem renovação automática.</span>
+<span><a href="#" style="color: #B6B7AF; text-decoration: underline">Termos de uso</a> · <a href="#" style="color: #B6B7AF; text-decoration: underline">Privacidade</a></span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F7A501","options":["#F7A501","#589DF8","#36C46F","#F87A4C"]},"$preview":{"width":390,"height":1760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#F7A501';
+    const planos = [
+      { nome: 'Mensal', detalhe: '1 mês de acesso', preco: 'R$ 9,90' },
+      { nome: 'Anual', detalhe: 'Equivale a R$ 5,83 por mês', preco: 'R$ 69,90', marcado: true },
+      { nome: 'Vitalício', detalhe: 'Pague uma vez, sem data de fim', preco: 'R$ 99,90' }
+    ];
+    const campos = [
+      { rotulo: 'Nome de quem vai fazer o Pix', tipo: 'text', exemplo: 'Como aparece no banco', ajuda: 'Ajuda a encontrar o seu pagamento.' },
+      { rotulo: 'E-mail', tipo: 'email', exemplo: 'seuemail@example.com', ajuda: 'O recibo vai para este e-mail.' },
+      { rotulo: 'WhatsApp', tipo: 'tel', exemplo: '(00) 00000-0000', ajuda: 'Para suporte e aviso de renovação.' }
+    ];
+    return {
+      accent: accent,
+      planos: planos.map((p) => ({
+        ...p,
+        destaque: Boolean(p.marcado),
+        ariaMarcado: p.marcado ? 'true' : 'false',
+        borda: p.marcado ? accent : '#3D3F47',
+        fundo: p.marcado ? 'color-mix(in oklch, ' + accent + ' 12%, #232429)' : '#232429',
+        radioBorda: p.marcado ? accent : '#6E7079',
+        radioPonto: p.marcado ? accent : 'transparent',
+        corDetalhe: p.marcado ? '#D2D3CC' : '#B6B7AF'
+      })),
+      campos: campos.map((c) => ({ ...c, ajuda: c.ajuda ?? '', temAjuda: Boolean(c.ajuda) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Player: áudio e legendas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Gasoek+One&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#EEEFE9;text-decoration:none}a:hover{color:#FFFFFF}
+input::placeholder{color:#9EA096}
+@keyframes gira{to{transform:rotate(360deg)}}
+::selection{background:#F7A501;color:#1E1F23}
+*{scrollbar-color:#3D3F47 transparent}
+input,textarea{caret-color:#F7A501}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #F7A501;outline-offset:2px}
+[style*="box-shadow: 0 3px 0"],[style*="box-shadow: 0 4px 0"]{transition:transform .12s cubic-bezier(.16,1,.3,1),box-shadow .12s cubic-bezier(.16,1,.3,1)}
+[style*="box-shadow: 0 3px 0"]:active{transform:translateY(3px);box-shadow:0 0 0 transparent!important}
+[style*="box-shadow: 0 4px 0"]:active{transform:translateY(4px);box-shadow:0 0 0 transparent!important}
+@media (prefers-reduced-motion:reduce){[style*="box-shadow: 0 3px 0"],[style*="box-shadow: 0 4px 0"]{transition:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 1920px; height: 1080px; background: #0E0F11; color: #EEEFE9; font-family: 'IBM Plex Sans', system-ui, sans-serif; overflow: hidden; font-variant-numeric: tabular-nums">
+<div data-fundo="Família Soprano T1:E3" aria-hidden="true" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: #1F2A2C; color: rgba(238, 239, 233, 0.1)"><svg style="margin-right: 760px" width="200" height="200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"></rect><path d="M6 6h12"></path><path d="M9 3h6"></path></svg></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; right: 0; height: 280px; background: linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 100%)"></div>
+<header style="position: absolute; left: 96px; top: 56px; width: 1000px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 44px; font-weight: 700; line-height: 1.1">Família Soprano</span><span style="font-size: 26px; color: #D2D3CC">T1:E3 · Denial, Anger, Acceptance</span></header>
+<sc-if value="{{ligada}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 0; width: 1160px; bottom: 96px; display: flex; justify-content: center"><span style="padding: 6px 20px; border-radius: 6px; background: rgba(0, 0, 0, 0.78); color: #FFFFFF; font-size: {{corpoLegenda}}; font-weight: 600; line-height: 1.25">{{frase}}</span></div>
+</sc-if>
+<aside role="dialog" aria-labelledby="t-painel" style="position: absolute; right: 0; top: 0; bottom: 0; width: 760px; box-sizing: border-box; padding: 56px 56px 48px; background: #1E1F23; border-left: 2px solid #3D3F47; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 24px"><div style="display: flex; flex-direction: column; gap: 6px"><h1 id="t-painel" style="margin: 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 40px; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance">Áudio e legendas</h1><span style="font-size: 24px; color: #B6B7AF">Família Soprano · T1:E3</span></div><a href="Player.dc.html" aria-label="Fechar e voltar ao vídeo" style="width: 64px; height: 64px; flex-shrink: 0; border-radius: 12px; background: #232429; border: 2px solid #3D3F47; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #D2D3CC; box-shadow: 0 4px 0 #3D3F47"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a></div>
+<section aria-labelledby="t-som" style="display: flex; flex-direction: column; gap: 12px"><h2 id="t-som" style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 600; color: #B6B7AF"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16.5 9a4 4 0 0 1 0 6"></path><path d="M19 6.5a8 8 0 0 1 0 11"></path></svg><span>Áudio</span></h2>
+<div role="radiogroup" aria-labelledby="t-som" style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{audios}}" as="o" hint-placeholder-count="2">
+<button type="button" role="radio" aria-checked="{{o.marcado}}" onClick="{{ o.escolher }}" style="height: 76px; box-sizing: border-box; padding: 0 20px 0 24px; border-radius: 12px; border: 2px solid {{o.borda}}; background: {{o.fundo}}; color: #EEEFE9; font: inherit; font-size: 26px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; text-align: left; outline: {{o.foco}}; outline-offset: 4px; box-shadow: 0 4px 0 {{o.borda}}"><span>{{o.nome}}</span><span style="width: 36px; height: 36px; flex-shrink: 0; box-sizing: border-box; border-radius: 18px; border: 2px solid {{o.aro}}; background: {{o.bola}}; color: #1E1F23; display: flex; align-items: center; justify-content: center"><sc-if value="{{o.ativo}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if></span></button>
+</sc-for>
+</div></section>
+<section aria-labelledby="t-leg" style="display: flex; flex-direction: column; gap: 12px"><h2 id="t-leg" style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 600; color: #B6B7AF"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M7 15h4M13 15h4M7 11h2M11 11h6"></path></svg><span>Legendas</span></h2>
+<div role="radiogroup" aria-labelledby="t-leg" style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{legendas}}" as="o" hint-placeholder-count="3">
+<button type="button" role="radio" aria-checked="{{o.marcado}}" onClick="{{ o.escolher }}" style="height: 76px; box-sizing: border-box; padding: 0 20px 0 24px; border-radius: 12px; border: 2px solid {{o.borda}}; background: {{o.fundo}}; color: #EEEFE9; font: inherit; font-size: 26px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; text-align: left; outline: {{o.foco}}; outline-offset: 4px; box-shadow: 0 4px 0 {{o.borda}}"><span>{{o.nome}}</span><span style="width: 36px; height: 36px; flex-shrink: 0; box-sizing: border-box; border-radius: 18px; border: 2px solid {{o.aro}}; background: {{o.bola}}; color: #1E1F23; display: flex; align-items: center; justify-content: center"><sc-if value="{{o.ativo}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if></span></button>
+</sc-for>
+</div></section>
+<section aria-labelledby="t-tam" style="display: flex; flex-direction: column; gap: 12px; opacity: {{opacidadeTamanho}}"><h2 id="t-tam" style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 600; color: #B6B7AF"><span>Tamanho da legenda</span></h2>
+<div role="radiogroup" aria-labelledby="t-tam" style="display: flex; gap: 12px">
+<sc-for list="{{tamanhos}}" as="t" hint-placeholder-count="3">
+<button type="button" role="radio" aria-checked="{{t.marcado}}" onClick="{{ t.escolher }}" style="flex: 1; height: 68px; box-sizing: border-box; padding: 0; border-radius: 12px; border: 2px solid {{t.borda}}; background: {{t.fundo}}; color: {{t.tinta}}; font: inherit; font-size: 24px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; outline: {{t.foco}}; outline-offset: 4px; box-shadow: 0 4px 0 {{t.borda}}">{{t.nome}}</button>
+</sc-for>
+</div></section>
+<p style="margin: auto 0 0; display: flex; gap: 12px; font-size: 22px; line-height: 1.45; color: #B6B7AF"><span style="display: flex; padding-top: 3px; color: #9EA096"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg></span><span>O app guarda esta escolha para os próximos vídeos. O padrão fica em Configurações.</span></p>
+</aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F7A501","options":["#F7A501","#589DF8","#36C46F","#F87A4C"]},"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#F7A501';
+    const s = this.state || {};
+    const audios = ['Português', 'Inglês'];
+    const legendas = ['Desligadas', 'Português', 'Inglês'];
+    const audio = s.audio || 'Inglês';
+    const legenda = s.legenda || 'Português';
+    const tamanho = s.tamanho || 'Média';
+    const foco = s.foco || 'legenda:Português';
+    const opcoes = (grupo, lista, atual) => lista.map((nome) => {
+      const ativo = nome === atual;
+      const chave = grupo + ':' + nome;
+      return {
+        nome: nome, ativo: ativo, marcado: ativo ? 'true' : 'false', borda: ativo ? accent : '#3D3F47', fundo: ativo ? '#2C2E34' : '#232429',
+        aro: ativo ? accent : '#9EA096', bola: ativo ? accent : 'transparent', foco: chave === foco ? '4px solid #EEEFE9' : 'none',
+        escolher: () => this.setState({ [grupo]: nome, foco: chave })
+      };
+    });
+    const tamanhos = ['Pequena', 'Média', 'Grande'].map((nome) => {
+      const ativo = nome === tamanho;
+      const chave = 'tamanho:' + nome;
+      return {
+        nome: nome, marcado: ativo ? 'true' : 'false', borda: ativo ? accent : '#3D3F47', fundo: ativo ? accent : '#232429', tinta: ativo ? '#1E1F23' : '#EEEFE9',
+        foco: chave === foco ? '4px solid #EEEFE9' : 'none', escolher: () => this.setState({ tamanho: nome, foco: chave })
+      };
+    });
+    const corpos = { 'Pequena': '30px', 'Média': '38px', 'Grande': '48px' };
+    return {
+      accent: accent,
+      audios: opcoes('audio', audios, audio),
+      legendas: opcoes('legenda', legendas, legenda),
+      tamanhos: tamanhos,
+      ligada: legenda !== 'Desligadas',
+      opacidadeTamanho: legenda === 'Desligadas' ? '0.45' : '1',
+      frase: legenda === 'Inglês' ? 'You are early today.' : 'Você chegou cedo hoje.',
+      corpoLegenda: corpos[tamanho]
+    };
+  }
+}
+</script>
+</body>
+</html>

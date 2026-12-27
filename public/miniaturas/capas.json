@@ -1,0 +1,416 @@
+{
+  "busca": [
+    {
+      "lugar": "capa",
+      "nome": "Cidade de Deus",
+      "x": 37.89,
+      "y": 38.17,
+      "l": 9.84,
+      "a": 26.25
+    },
+    {
+      "lugar": "capa",
+      "nome": "Cidade de Deus: 10 Anos Depois",
+      "x": 48.75,
+      "y": 38.8,
+      "l": 9.38,
+      "a": 25
+    },
+    {
+      "lugar": "capa",
+      "nome": "Cidade dos Sonhos",
+      "x": 59.38,
+      "y": 38.8,
+      "l": 9.38,
+      "a": 25
+    },
+    {
+      "lugar": "capa",
+      "nome": "Cidade de Deus: A Luta Não Para",
+      "x": 71.67,
+      "y": 38.8,
+      "l": 9.38,
+      "a": 25
+    },
+    {
+      "lugar": "capa",
+      "nome": "Cidade Invisível",
+      "x": 82.29,
+      "y": 38.8,
+      "l": 9.38,
+      "a": 25
+    }
+  ],
+  "filme": [
+    {
+      "lugar": "fundo",
+      "nome": "Cidade de Deus",
+      "x": 38.54,
+      "y": 0,
+      "l": 61.46,
+      "a": 66.67
+    },
+    {
+      "lugar": "capa",
+      "nome": "Cidade de Deus",
+      "x": 5,
+      "y": 32.13,
+      "l": 15.63,
+      "a": 41.67
+    }
+  ],
+  "filmes": [
+    {
+      "lugar": "capa",
+      "nome": "Cidade de Deus",
+      "x": 24.47,
+      "y": 22.86,
+      "l": 13.34,
+      "a": 35.58
+    },
+    {
+      "lugar": "capa",
+      "nome": "Street Fighter",
+      "x": 39.17,
+      "y": 23.7,
+      "l": 12.71,
+      "a": 33.89
+    },
+    {
+      "lugar": "capa",
+      "nome": "O Menino",
+      "x": 53.54,
+      "y": 23.7,
+      "l": 12.71,
+      "a": 33.89
+    },
+    {
+      "lugar": "capa",
+      "nome": "Quasímodo: A Alma de Paris",
+      "x": 67.92,
+      "y": 23.7,
+      "l": 12.71,
+      "a": 33.89
+    },
+    {
+      "lugar": "capa",
+      "nome": "Muito Prazer",
+      "x": 82.29,
+      "y": 23.7,
+      "l": 12.71,
+      "a": 33.89
+    },
+    {
+      "lugar": "capa",
+      "nome": "Central do Brasil",
+      "x": 24.79,
+      "y": 71.85,
+      "l": 12.71,
+      "a": 33.89
+    },
+    {
+      "lugar": "capa",
+      "nome": "O Auto da Compadecida",
+      "x": 39.17,
+      "y": 71.85,
+      "l": 12.71,
+      "a": 33.89
+    },
+    {
+      "lugar": "capa",
+      "nome": "Tropa de Elite",
+      "x": 53.54,
+      "y": 71.85,
+      "l": 12.71,
+      "a": 33.89
+    },
+    {
+      "lugar": "capa",
+      "nome": "Bacurau",
+      "x": 67.92,
+      "y": 71.85,
+      "l": 12.71,
+      "a": 33.89
+    },
+    {
+      "lugar": "capa",
+      "nome": "Ainda Estou Aqui",
+      "x": 82.29,
+      "y": 71.85,
+      "l": 12.71,
+      "a": 33.89
+    }
+  ],
+  "inicio": [
+    {
+      "lugar": "cena",
+      "nome": "Família Soprano",
+      "x": 5,
+      "y": 60.37,
+      "l": 21.25,
+      "a": 20.37
+    },
+    {
+      "lugar": "cena",
+      "nome": "Cidade de Deus",
+      "x": 27.92,
+      "y": 60.37,
+      "l": 21.25,
+      "a": 20.37
+    },
+    {
+      "lugar": "cena",
+      "nome": "VisionQuest",
+      "x": 50.83,
+      "y": 60.37,
+      "l": 21.25,
+      "a": 20.37
+    },
+    {
+      "lugar": "cena",
+      "nome": "Cidade de Deus: A Luta Não Para",
+      "x": 73.75,
+      "y": 60.37,
+      "l": 21.25,
+      "a": 20.37
+    }
+  ],
+  "player": [
+    {
+      "lugar": "fundo",
+      "nome": "Família Soprano T1:E3",
+      "x": 0,
+      "y": 0,
+      "l": 100,
+      "a": 100
+    }
+  ],
+  "player-audio": [
+    {
+      "lugar": "fundo",
+      "nome": "Família Soprano T1:E3",
+      "x": 0,
+      "y": 0,
+      "l": 100,
+      "a": 100
+    }
+  ],
+  "player-audio-simples": [
+    {
+      "lugar": "fundo",
+      "nome": "Família Soprano T1:E3",
+      "x": 0,
+      "y": 0,
+      "l": 100,
+      "a": 100
+    }
+  ],
+  "serie": [
+    {
+      "lugar": "fundo",
+      "nome": "Família Soprano",
+      "x": 38.54,
+      "y": 0,
+      "l": 61.46,
+      "a": 59.26
+    },
+    {
+      "lugar": "capa",
+      "nome": "Família Soprano",
+      "x": 5,
+      "y": 5.19,
+      "l": 12.5,
+      "a": 33.33
+    },
+    {
+      "lugar": "cena",
+      "nome": "Família Soprano T1:E1",
+      "x": 5,
+      "y": 67.4,
+      "l": 19.79,
+      "a": 19.81
+    },
+    {
+      "lugar": "cena",
+      "nome": "Família Soprano T1:E2",
+      "x": 26.25,
+      "y": 67.4,
+      "l": 19.79,
+      "a": 19.81
+    },
+    {
+      "lugar": "cena",
+      "nome": "Família Soprano T1:E3",
+      "x": 47.1,
+      "y": 67,
+      "l": 20.58,
+      "a": 20.61
+    },
+    {
+      "lugar": "cena",
+      "nome": "Família Soprano T1:E4",
+      "x": 68.75,
+      "y": 67.4,
+      "l": 19.79,
+      "a": 19.81
+    },
+    {
+      "lugar": "cena",
+      "nome": "Família Soprano T1:E5",
+      "x": 90,
+      "y": 67.4,
+      "l": 19.79,
+      "a": 19.81
+    }
+  ],
+  "series": [
+    {
+      "lugar": "capa",
+      "nome": "Família Soprano",
+      "x": 24.47,
+      "y": 22.86,
+      "l": 13.34,
+      "a": 35.58
+    },
+    {
+      "lugar": "capa",
+      "nome": "VisionQuest",
+      "x": 39.17,
+      "y": 23.7,
+      "l": 12.71,
+      "a": 33.89
+    },
+    {
+      "lugar": "capa",
+      "nome": "Cidade de Deus: A Luta Não Para",
+      "x": 53.54,
+      "y": 23.7,
+      "l": 12.71,
+      "a": 33.89
+    },
+    {
+      "lugar": "capa",
+      "nome": "Cidade Invisível",
+      "x": 67.92,
+      "y": 23.7,
+      "l": 12.71,
+      "a": 33.89
+    },
+    {
+      "lugar": "capa",
+      "nome": "Pousando no Amor",
+      "x": 82.29,
+      "y": 23.7,
+      "l": 12.71,
+      "a": 33.89
+    },
+    {
+      "lugar": "capa",
+      "nome": "Round 6",
+      "x": 24.79,
+      "y": 71.85,
+      "l": 12.71,
+      "a": 33.89
+    },
+    {
+      "lugar": "capa",
+      "nome": "Dark",
+      "x": 39.17,
+      "y": 71.85,
+      "l": 12.71,
+      "a": 33.89
+    },
+    {
+      "lugar": "capa",
+      "nome": "Bom Dia, Verônica",
+      "x": 53.54,
+      "y": 71.85,
+      "l": 12.71,
+      "a": 33.89
+    },
+    {
+      "lugar": "capa",
+      "nome": "Sintonia",
+      "x": 67.92,
+      "y": 71.85,
+      "l": 12.71,
+      "a": 33.89
+    },
+    {
+      "lugar": "capa",
+      "nome": "3%",
+      "x": 82.29,
+      "y": 71.85,
+      "l": 12.71,
+      "a": 33.89
+    }
+  ],
+  "site": [
+    {
+      "lugar": "cena",
+      "nome": "Família Soprano",
+      "x": 47.82,
+      "y": 51.47,
+      "l": 9.63,
+      "a": 8.31
+    },
+    {
+      "lugar": "cena",
+      "nome": "Cidade de Deus",
+      "x": 58.21,
+      "y": 51.47,
+      "l": 9.63,
+      "a": 8.31
+    },
+    {
+      "lugar": "cena",
+      "nome": "VisionQuest",
+      "x": 68.6,
+      "y": 51.47,
+      "l": 9.63,
+      "a": 8.31
+    },
+    {
+      "lugar": "cena",
+      "nome": "Cidade de Deus: A Luta Não Para",
+      "x": 78.99,
+      "y": 51.47,
+      "l": 9.63,
+      "a": 8.31
+    }
+  ],
+  "site-link": [
+    {
+      "lugar": "cena",
+      "nome": "Família Soprano",
+      "x": 47.82,
+      "y": 60.57,
+      "l": 9.63,
+      "a": 8.31
+    },
+    {
+      "lugar": "cena",
+      "nome": "Cidade de Deus",
+      "x": 58.21,
+      "y": 60.57,
+      "l": 9.63,
+      "a": 8.31
+    },
+    {
+      "lugar": "cena",
+      "nome": "VisionQuest",
+      "x": 68.6,
+      "y": 60.57,
+      "l": 9.63,
+      "a": 8.31
+    },
+    {
+      "lugar": "cena",
+      "nome": "Cidade de Deus: A Luta Não Para",
+      "x": 78.99,
+      "y": 60.57,
+      "l": 9.63,
+      "a": 8.31
+    }
+  ]
+}

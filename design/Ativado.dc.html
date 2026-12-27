@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Assinatura ativa</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Gasoek+One&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#EEEFE9;text-decoration:none}a:hover{color:#FFFFFF}
+::selection{background:#F7A501;color:#1E1F23}
+*{scrollbar-color:#3D3F47 transparent}
+input,textarea{caret-color:#F7A501}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #F7A501;outline-offset:2px}
+[style*="box-shadow: 0 3px 0"],[style*="box-shadow: 0 4px 0"]{transition:transform .12s cubic-bezier(.16,1,.3,1),box-shadow .12s cubic-bezier(.16,1,.3,1)}
+[style*="box-shadow: 0 3px 0"]:active{transform:translateY(3px);box-shadow:0 0 0 transparent!important}
+[style*="box-shadow: 0 4px 0"]:active{transform:translateY(4px);box-shadow:0 0 0 transparent!important}
+@media (prefers-reduced-motion:reduce){[style*="box-shadow: 0 3px 0"],[style*="box-shadow: 0 4px 0"]{transition:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 1920px; height: 1080px; box-sizing: border-box; padding: 56px 96px; background: #1E1F23; color: #EEEFE9; font-family: 'IBM Plex Sans', system-ui, sans-serif; overflow: hidden; display: flex; flex-direction: column; font-variant-numeric: tabular-nums">
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 46%; width: 1200px; height: 1200px; transform: translate(-50%, -50%); border-radius: 600px; background: radial-gradient(closest-side, color-mix(in oklch, {{accent}} 18%, transparent), transparent)"></div>
+<header style="position: relative; display: flex; align-items: center; gap: 16px; height: 72px">
+<span style="width: 56px; height: 56px; flex-shrink: 0; border-radius: 16px; background: {{accent}}; display: flex; align-items: center; justify-content: center"><svg width="38" height="40" viewBox="14 13 92 98" aria-hidden="true" style="flex-shrink: 0"><path d="M31 19 Q60 24 89 19 Q96 18.5 95.5 25.5 L90.4 57.4 A16 16 0 0 1 84 88 L80 103 Q77.5 106 75 103 L73 88 H47 L45 103 Q42.5 106 40 103 L36 88 A16 16 0 0 1 29.6 57.4 L24.5 25.5 Q24 18.5 31 19 Z" style="fill: #1E1F23; stroke: #1E1F23; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round"></path><path d="M52 35 L52 61 L74 48 Z" style="fill: {{accent}}; stroke: {{accent}}; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round"></path></svg></span>
+<span role="img" aria-label="SofáIPTV" style="display: flex; align-items: baseline; gap: 11px; white-space: nowrap"><span aria-hidden="true" style="font-family: 'Gasoek One', 'IBM Plex Sans', sans-serif; font-weight: 400; font-size: 40px; line-height: 1">SOFÁ</span><span aria-hidden="true" style="font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 32px; font-weight: 400; line-height: 1; color: {{accent}}">IPTV</span></span>
+</header>
+<div style="position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center">
+<span style="width: 168px; height: 168px; border-radius: 84px; background: {{accent}}; color: #1E1F23; display: flex; align-items: center; justify-content: center; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5)"><svg width="92" height="92" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+<h1 style="margin: 12px 0 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 72px; font-weight: 700; line-height: 1.04; letter-spacing: -0.02em; text-wrap: balance">Assinatura ativa!</h1>
+<p style="margin: 0; font-size: 32px; color: #D2D3CC">Plano Anual · válido até 03/12/2027</p>
+<p style="margin: 0; font-size: 26px; color: #B6B7AF">Obrigado por assinar o SofáIPTV. Bom filme!</p>
+<a href="Main.dc.html" style="margin-top: 20px; height: 72px; padding: 0 40px; border-radius: 12px; background: {{accent}}; color: #1E1F23; font-size: 28px; font-weight: 700; display: flex; align-items: center; gap: 12px; outline: 4px solid #EEEFE9; outline-offset: 4px; box-shadow: 0 4px 0 color-mix(in oklch, {{accent}} 68%, #1E1F23)"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg><span>Começar a assistir</span></a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F7A501","options":["#F7A501","#589DF8","#36C46F","#F87A4C"]},"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#F7A501' };
+  }
+}
+</script>
+</body>
+</html>

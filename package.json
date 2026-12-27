@@ -1,0 +1,44 @@
+{
+  "name": "sofaiptv",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "telas": "node --env-file-if-exists=.env.local scripts/gerar-telas.mjs",
+    "miniaturas": "node scripts/gerar-miniaturas.mjs",
+    "predev": "npm run telas",
+    "dev": "next dev -p 3210",
+    "prebuild": "npm run telas",
+    "build": "next build",
+    "start": "next start -p 3210",
+    "typecheck": "npm run telas && next typegen && tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "ds": "node scripts/ds-check.mjs",
+    "test": "node --test \"scripts/telas/*.test.js\"",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "lucide-react": "1.96.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@fontsource/gasoek-one": "6.0.0",
+    "@fontsource/ibm-plex-mono": "6.0.1",
+    "@fontsource/ibm-plex-sans": "6.0.1",
+    "@playwright/test": "1.66.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.1.2"
+  }
+}
