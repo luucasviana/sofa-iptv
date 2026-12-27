@@ -86,6 +86,72 @@ Onde entra uma capa, a tela tem `data-capa` (em pé), `data-cena` (deitada) ou `
 
 Para mudar uma tela, edite o arquivo em `design/` e rode `npm run telas`. Com o `npm run dev` aberto, atualize a página.
 
+## Banco de dados
+
+A vitrine não usa banco. Ele é a base da parte web, em construção: as migrations ficam em `supabase/migrations/`, para um projeto do [Supabase](https://supabase.com).
+
+```bash
+npm run test:db
+```
+
+O comando aplica as migrations num Postgres em memória, sem instalar nada, e confere as regras de dinheiro e de acesso com pgTAP. Depois põe os dados de exemplo e confere se os números das telas saem do banco.
+
+### Aplicar no seu Supabase
+
+1. Crie um projeto no Supabase e ligue esta pasta a ele: `npx supabase link --project-ref SEU_PROJETO`.
+2. Aplique as migrations: `npx supabase db push`. Para uma demonstração, use `npx supabase db push --include-seed`.
+3. No painel do Supabase, em Authentication, ligue a entrada por telefone (Phone) e desligue o cadastro de novos usuários.
+
+O `supabase/seed.sql` só entra em banco vazio. Ele também fixa o relógio do banco em 03/12/2026, a data das telas, para os números não mudarem com o tempo. **Não use o seed num banco de verdade.**
+
+### Criar o acesso do dono
+
+O dono entra com celular e senha, e nenhum acesso vem pronto. Crie o usuário com a chave secreta do projeto, num terminal só seu:
+
+```bash
+curl "$NEXT_PUBLIC_SUPABASE_URL/auth/v1/admin/users" \
+  -H "apikey: $SUPABASE_SECRET_KEY" -H "Content-Type: application/json" \
+  -d '{"phone": "+55DDDNUMERO", "password": "SUA_SENHA", "phone_confirm": true}'
+```
+
+Depois, no SQL Editor do Supabase, diga que ele é o dono. O número vai só com dígitos, começando por 55:
+
+```sql
+insert into public.donos (usuario_id)
+select id from auth.users where phone = '55DDDNUMERO';
+```
+
+O parceiro não passa por aqui: o dono cadastra no painel e envia um convite, que vale 7 dias e uma vez só.
+
+### Variáveis
+
+Ficam em `.env.local` e serão usadas pela parte web. A vitrine e o `test:db` não precisam delas.
+
+| Variável                               | Para que serve                                                                    |
+| -------------------------------------- | --------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`             | Endereço do projeto                                                               |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Chave pública. Sozinha, só chama as funções do visitante                          |
+| `SUPABASE_SECRET_KEY`                  | Só no servidor: cria o usuário do parceiro que aceita o convite                   |
+| `CHAVE_DAS_LISTAS`                     | Só no servidor: cifra a lista de cada cliente. Se ela se perder, as listas também |
+
+### Tabelas
+
+| Tabela         | O que guarda                                                                              |
+| -------------- | ----------------------------------------------------------------------------------------- |
+| `planos`       | Mensal, Anual e Vitalício, com o preço de hoje                                            |
+| `ajustes`      | O que o dono muda em Ajustes: teste grátis, porcentagens padrão, atendimento e Pix        |
+| `donos`        | Quem administra                                                                           |
+| `aparelhos`    | Cada TV, pelo código. A chave fica só como resumo (hash), e o teste grátis começa uma vez |
+| `listas`       | A lista de IPTV da TV, cifrada pelo servidor (AES-256-GCM, no formato `iv.selo.texto`)    |
+| `pedidos`      | Cada compra, com preço, desconto e bônus copiados na hora e calculados pelo banco         |
+| `assinaturas`  | Os períodos em que a TV fica liberada                                                     |
+| `parceiros`    | Cupom, porcentagens e a chave Pix, que só o parceiro muda                                 |
+| `convites`     | Links de primeiro acesso do parceiro, só como resumo                                      |
+| `saques`       | Pedidos de saque do bônus e o que já foi pago                                             |
+| `interessados` | Quem preencheu "Quero ser parceiro"                                                       |
+
+Dinheiro é sempre em centavos. A TV e o site não leem tabela nenhuma: chamam funções que conferem o código e a chave da TV. O dono e o parceiro leem só o que as regras de acesso (RLS) deixam.
+
 ## Ferramentas
 
 Next.js, React, TypeScript e Tailwind CSS. O Biome cuida do estilo do código e o Playwright dos testes.

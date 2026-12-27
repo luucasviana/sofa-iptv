@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  conferir:
+    name: Conferir
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: package.json
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run ds
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run test:db
+      # Sem a chave do TMDB, de propósito: as telas saem com a capa genérica.
+      - run: npm run build
+      # O Edge já vem no ubuntu-latest. Nenhum navegador é baixado.
+      - run: npm run test:e2e

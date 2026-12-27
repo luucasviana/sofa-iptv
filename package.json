@@ -20,6 +20,7 @@
     "format": "biome check --write .",
     "ds": "node scripts/ds-check.mjs",
     "test": "node --test \"scripts/telas/*.test.js\"",
+    "test:db": "node supabase/tests/rodar.mjs",
     "test:e2e": "playwright test"
   },
   "dependencies": {
@@ -30,6 +31,8 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
+    "@electric-sql/pglite": "0.6.4",
+    "@electric-sql/pglite-pgtap": "0.1.4",
     "@fontsource/gasoek-one": "6.0.0",
     "@fontsource/ibm-plex-mono": "6.0.1",
     "@fontsource/ibm-plex-sans": "6.0.1",

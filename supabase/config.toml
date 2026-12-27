@@ -1,0 +1,15 @@
+# O mínimo para `supabase link`, `db push` e `test db`.
+# Os outros valores são os padrões do Supabase.
+project_id = "sofaiptv"
+
+[db]
+major_version = 17
+
+[db.seed]
+# Dados de demonstração. Só entram com `db reset` ou `db push --include-seed`.
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[auth]
+# Ninguém cria conta sozinho: o dono é criado à mão e o parceiro entra pelo convite.
+enable_signup = false
