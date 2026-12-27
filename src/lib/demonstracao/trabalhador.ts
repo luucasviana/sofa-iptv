@@ -37,6 +37,12 @@ const abrirGzip = async (endereco: URL, tipo: string) =>
 const compilar = async (endereco: URL) =>
   WebAssembly.compileStreaming(await abrirGzip(endereco, "application/wasm"));
 
+/**
+ * Grava no navegador o que já está no banco. O PGlite não faz isto no COMMIT de `transaction()`: deixa
+ * para o começo da operação seguinte. Roda sem outra consulta no meio, para a cópia sair inteira.
+ */
+const salvar = (db: PGlite) => db.runExclusive(() => db.syncToFs());
+
 async function abrir(nome: string) {
   const [pgliteWasmModule, initdbWasmModule, fsBundle, pgcrypto, { passos }] = await Promise.all([
     compilar(ARQUIVOS.wasm),
@@ -62,19 +68,29 @@ async function abrir(nome: string) {
       for (const passo of passos) await tx.exec(passo);
       await tx.exec("set session authorization default");
     });
+    await salvar(db);
   }
   return db;
 }
 
-/** Roda um comando com o papel e o usuário de quem pediu: as regras de acesso valem de verdade. */
+/**
+ * Roda um comando com o papel e o usuário de quem pediu: as regras de acesso valem de verdade.
+ * Se ele mudou algum dado, só responde depois de salvar: a tela pode recarregar logo em seguida.
+ */
 async function executar(db: PGlite, { papel, usuario, sql, valores }: Comando) {
-  const { rows } = await db.transaction(async (tx) => {
+  const { rows, mudou } = await db.transaction(async (tx) => {
     await tx.query(
       "select set_config('role', $1, true), set_config('request.jwt.claims', $2, true)",
       [papel, usuario ? JSON.stringify({ sub: usuario, role: papel }) : ""],
     );
-    return tx.query(sql, valores);
+    const { rows } = await tx.query(sql, valores);
+    // O Postgres só dá número à transação que grava.
+    const { rows: numero } = await tx.query<{ mudou: boolean }>(
+      "select pg_current_xact_id_if_assigned() is not null as mudou",
+    );
+    return { rows, mudou: numero[0]?.mudou };
   });
+  if (mudou) await salvar(db);
   return rows;
 }
 

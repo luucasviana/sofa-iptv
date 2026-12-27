@@ -135,6 +135,30 @@ test("do pedido de saque ao Recebido: parceiro pede, dono paga, parceiro confere
   await expect(page.getByText("Ainda não há bônus liberado para sacar.")).toBeVisible();
 });
 
+test("o pagamento confirmado fica, mesmo recarregando na mesma hora", async ({ page }) => {
+  await entrarComo(page, "dono");
+  // Um pedido por volta: são os três que os dados de exemplo deixam para confirmar.
+  for (const [volta, pedido] of [1047, 1045, 1044].entries()) {
+    await page.goto(`/painel/pedidos?pedido=${pedido}`);
+    const janela = page.getByRole("dialog", { name: "Confirmar este pagamento?" });
+    await expect(janela).toContainText(`Pedido nº ${pedido}`, NA_ESPERA);
+    // Recarrega de dentro da página, no instante em que a mensagem aparece.
+    const recarregou = page.waitForEvent("load");
+    await page.evaluate((mensagem) => {
+      new MutationObserver((_, observador) => {
+        if (!document.body.textContent?.includes(mensagem)) return;
+        observador.disconnect();
+        location.reload();
+      }).observe(document.body, { childList: true, subtree: true, characterData: true });
+    }, `Pagamento do pedido nº ${pedido} confirmado`);
+    await janela.getByRole("button", { name: "Sim, o Pix caiu. Confirmar" }).click();
+    await recarregou;
+    const contagem = page.getByText(/^Mostrando 8 de \d+ pedidos confirmados$/);
+    await expect(contagem).toBeVisible(NA_ESPERA);
+    await expect(contagem).toHaveText(`Mostrando 8 de ${59 + volta} pedidos confirmados`);
+  }
+});
+
 test("recusa cupom que não existe e cupom na segunda compra", async ({ page }) => {
   const campo = page.getByLabel("Cupom de desconto (opcional)");
   const aplicar = page.getByRole("button", { name: "Aplicar" });
